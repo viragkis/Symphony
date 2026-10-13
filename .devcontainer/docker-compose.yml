@@ -1,7 +1,7 @@
 services:
   app:
     image: mcr.microsoft.com/devcontainers/python:1-3.12-bookworm
-    command: sleep infinity
+    command: sleep infinity # eletben tartja -> szervert kezzel inditjuk
     volumes:
       - ..:/workspace:cached
     environment:
@@ -9,7 +9,7 @@ services:
       DATABASE_URL: postgresql+psycopg://cyclesync:cyclesync_dev@db:5432/cyclesync
     depends_on:
       db:
-        condition: service_healthy
+        condition: service_healthy #alkalmazas csak akkor indul ha  adb eletben van
 
   db:
     image: postgres:16
