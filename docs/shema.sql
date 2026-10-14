@@ -189,8 +189,10 @@ CREATE TABLE gyakorlat (
     nev         VARCHAR(100) NOT NULL,
     leiras      TEXT,
     eszkoz      VARCHAR(100),
-    intenzitas  VARCHAR(20) CHECK (intenzitas IN ('alacsony', 'kozepes', 'magas'))
-    target      VARCHAR(100) CHECK (target IN ('vall', 'has', 'hat', 'combhajlito', 'vadli', 'combfeszito', 'karok'))
+    intenzitas  VARCHAR(20) CHECK (intenzitas IN ('alacsony', 'kozepes', 'magas')),
+    target      VARCHAR(30) CHECK (target IN ('vall', 'mell', 'has', 'hat', 'farizom',
+                                              'combfeszito', 'combhajlito', 'vadli',
+                                              'karok', 'egesz_test'))
 );
 
 CREATE TABLE edzesterv (
