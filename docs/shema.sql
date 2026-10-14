@@ -182,6 +182,7 @@ CREATE TABLE recept_alapanyag (
 -- ============================================================
 -- 6. BLOKK: Edzesterv
 -- ============================================================
+--majd kene egy olyan ami hasonlít a hevy-hez -> izomcsoportok kirajzolasa terheles szerint
 
 CREATE TABLE gyakorlat (
     id          SERIAL PRIMARY KEY,
@@ -189,6 +190,7 @@ CREATE TABLE gyakorlat (
     leiras      TEXT,
     eszkoz      VARCHAR(100),
     intenzitas  VARCHAR(20) CHECK (intenzitas IN ('alacsony', 'kozepes', 'magas'))
+    target      VARCHAR(100) CHECK (target IN ('váll', 'has', "hát", "combhajlító", "vádli", "comfeszítő", "karok"))
 );
 
 CREATE TABLE edzesterv (
