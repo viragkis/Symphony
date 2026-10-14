@@ -190,7 +190,7 @@ CREATE TABLE gyakorlat (
     leiras      TEXT,
     eszkoz      VARCHAR(100),
     intenzitas  VARCHAR(20) CHECK (intenzitas IN ('alacsony', 'kozepes', 'magas'))
-    target      VARCHAR(100) CHECK (target IN ('váll', 'has', "hát", "combhajlító", "vádli", "comfeszítő", "karok"))
+    target      VARCHAR(100) CHECK (target IN ('vall', 'has', 'hat', 'combhajlito', 'vadli', 'combfeszito', 'karok'))
 );
 
 CREATE TABLE edzesterv (
