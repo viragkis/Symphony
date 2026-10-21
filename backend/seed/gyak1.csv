@@ -1,0 +1,25 @@
+nev;leiras;eszkoz;intenzitas;target
+fekvotamasz;karhajlitas-nyujtas fekvotamaszban;;alacsony;vall
+fekvotamasz torzsforditassal;Egy karhajlitas-nyujtas, torzsforditas oldalra karlenditessel;kezisulyzo;kozepes;vall
+fekvotamasz karlenditessel elore;Egy karhajlitas-nyujtas, karlendites magastartasba felvaltva;kezisulyzo;kozepes;vall
+kar-lab emeles;Fekvotamasz helyzetben ellentetes kar-lab emeles;;alacsony;hat
+fekvotamasz tartas;fekvotamasz tartas;;alacsony;has
+hatso fekvotamasz tartas;hatso fekvotamasz tartas;;kozepes;has
+oldal plankben csipo emeles;Jobb, bal oldal plank csipo emeles leengedes;;kozepes;has
+oldal plank tartas;jobb es bal oldal plank tartas;kezisulyzo;magas;has
+zsugor lebego ules;zsugor lebego ules, kar es lab nem er a foldre;;magas;has
+labemeles;Hanyat fekves labemeles elore, labujjal talaj erintes es vissza;;magas;has
+bolcso tartas;bolcso tartas;;magas;has
+superman;hasonfekves, nyujtott kar-lab emeles;;magas;hat
+krallozas;hasonfekves superman pozben ellentetes kar-lab emeles (vegtagok vegig levegoben);;kozepes;hat
+torzs emeles;Torzs emeles, tarkora tartassal, lapocka zarassal;;alacsony;hat
+szuk guggolas;vall szelessegu guggolas;kezisulyzo;kozepes;combfeszito
+szeles guggolas;csipo szelessegnel szelesebb guggolas;kezisulyzo;kozepes;combfeszito
+guggolas kirugassal;egy guggolas, kirugas jobb labbal. Felvaltva tovabb;;alacsony;combfeszito
+guggolasban jaras;guggolo allasban jaras elore, hatra;kezisulyzo;magas;combfeszito
+burpee;4 utemu fekvotamasz: guggolo allas - ugras fekvotamaszba - ugras guggolo allasba - felugras;;kozepes;egesz_test
+kitores elore - hatra;kitores elore-hatra;kezisulyzo;kozepes;combfeszito
+kitores jobbra - balra;kitores jobbra balra;kezisulyzo;kozepes;combfeszito
+szokdeles kitoresben;kitoresben felugras, levegoben labtartas cserevel;;magas;combfeszito
+labujj allas;Magasabb feluleten emelkedes labujjallasba, majd visszengedes;;alacsony;vadli
+emelkedes labujj allasba jobb - bal;Magasabb feluleten emelkedes labujjallasba egy labon, majd visszengedes;;kozepes;vadli
