@@ -95,7 +95,7 @@ def osszegzes():
     print("Gyakorlatok target szerint:")
     for target in TARGETEK:
         db = darabok.get(target, 0)
-        jelzes = "nincs gyakorlat" if db == 0 else ""
+        jelzes = " - nincs gyakorlat" if db == 0 else ""
         print(f"  {target:<12} {db}{jelzes}")
     if darabok.get(None):
         print(f"  (target nelkul: {darabok[None]})")
