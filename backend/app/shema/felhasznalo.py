@@ -4,8 +4,6 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-import models
-
 
 def _szuletesi_datum(ertek: date | None) -> date | None:
     #a szuletesi datum nem lehet jovobeli datum
