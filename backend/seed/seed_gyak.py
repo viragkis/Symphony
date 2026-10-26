@@ -48,19 +48,20 @@ def beolvas():
                 hibak.append(f"{sor_szam}. sor: hianyzik a nev")
             else:
                 if len(nev) > NEV_MAX_HOSSZ:
-                    hibak.append(
-                        f"{sor_szam}. sor: a nev tul hosszu ({len(nev)} karakter)"
-                    )
+                    hibak.append(f"{sor_szam}. sor: a nev tul hosszu ({len(nev)} karakter)")
                 if nev.lower() in latott_nevek:
                     hibak.append(f"{sor_szam}. sor: ketszer szerepel a nev: '{nev}'")
                 latott_nevek.add(nev.lower())
 
-            if sor["intenzitas"] is not None and sor["intenzitas"] not in INTENZITASOK:
-                hibak.append(
-                    f"{sor_szam}. sor: ismeretlen intenzitas: '{sor['intenzitas']}'"
-                )
-            if sor["target"] is not None and sor["target"] not in TARGETEK:
-                hibak.append(f"{sor_szam}. sor: ismeretlen target: '{sor['target']}'")
+            if sor["intenzitas"] is None: 
+                hibak.append(f"{sor_szam}. sor: hianyzo intenzitas")
+            elif sor["intenzitas"] not in INTENZITASOK:
+                hibak.append(f"{sor_szam}. sor: ismeretlen intenzitas")
+
+            if sor["target"] is None:
+                hibak.append(f"{sor_szam}. sor: hianyzo target")
+            elif sor["target"] not in TARGETEK:
+                hibak.append(f"{sor_szam}. sor: ismeretlen target")
 
             if len(hibak) == hibak_elotte:
                 sorok.append(sor)
