@@ -24,9 +24,9 @@ class Gyakorlat(Base):
     nev = Column(String(100), nullable=False)
     leiras = Column(Text)
     eszkoz = Column(String(100))
-    intenzitas = Column(String(20))
+    intenzitas = Column(String(20), nullable = False)
     # elsodleges izomcsoport; 'egesz_test' = joga, nyujtas, seta, HIIT
-    target = Column(String(30))
+    target = Column(String(30), nullable=False)
 
 
 class Edzesterv(Base):

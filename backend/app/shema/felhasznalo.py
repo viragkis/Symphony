@@ -31,6 +31,7 @@ class FelhasznaloCreate(BaseModel):
         return _szuletesi_datum(ertek)
 
     @field_validator("testsuly", "magassag")
+    @classmethod
     def non_negative(cls, ertek):
         if ertek < 0:
             raise ValueError("Pozitiv ertek kell hogy legyen")
