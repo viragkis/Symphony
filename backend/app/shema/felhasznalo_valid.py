@@ -32,6 +32,11 @@ class FelhasznaloCreate(BaseModel):
     def szul_datum_ellenorzes(cls, ertek):
         return _szuletesi_datum(ertek)
 
+    @field_validator("testsuly", "magassag")
+    def non_negative(cls, ertek):
+        if ertek < 0:
+            raise ValueError("Pozitiv ertek kell hogy legyen")
+
 #felhasznalo modositasa
 class FelhasznaloUpdate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -46,6 +51,11 @@ class FelhasznaloUpdate(BaseModel):
     @classmethod
     def szul_datum_ellenorzes(cls, ertek):
         return _szuletesi_datum(ertek)
+
+    @field_validator("testsuly", "magassag")
+    def non_negative(cls, ertek):
+        if ertek < 0:
+            raise ValueError("Pozitiv ertek kell hogy legyen")
 
 #amit a szerver vissazad
 class FelhasznaloPublic(BaseModel):
