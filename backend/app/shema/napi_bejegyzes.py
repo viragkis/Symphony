@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -37,11 +38,13 @@ class NapiBejegyzesUpdate(BaseModel):
     hangulat : int | None = Field(default = None, ge=1, le=5)
     energiaszint : int | None = Field(default = None, ge=1, le=5)
     tunetek : str | None = Field(default=None, max_length=200)
-    jegyzet : str|  None = Field(default=None, max_length=200)
+    jegyzet : str|  None = Field(default=None)
 
 class FazisBecslesPublic(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id : int
     datum : date
     fazis : str
-    bizonyossag : int
+    bizonyossag : Decimal | None = Field(ge=0, le=1)
     
