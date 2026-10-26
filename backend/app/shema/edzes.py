@@ -8,8 +8,8 @@ class GyakorlatPublic(BaseModel):
     nev : str = Field(min_length=1, max_length=100)
     leiras : str | None
     eszkoz : str | None = Field(default = None, max_length=100)
-    intenzitas : str | None = Field(default = None, max_length=20)
-    target : str | None = Field(default = None, max_length=30)
+    intenzitas : str = Field(min_length=1, max_length=20)
+    target : str = Field(min_length=1, max_length=30)
 
     @field_validator("intenzitas")
     @classmethod
