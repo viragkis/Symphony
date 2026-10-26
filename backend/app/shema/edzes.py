@@ -1,5 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
 from app.models.konstansok import INTENZITASOK, TARGETEK
+
 
 class GyakorlatPublic(BaseModel):
     model_config = ConfigDict(from_attributes=True)
