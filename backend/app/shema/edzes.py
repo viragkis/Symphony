@@ -26,9 +26,3 @@ class GyakorlatPublic(BaseModel):
         if ertek not in TARGETEK:
             raise ValueError("Nem valid target ertek")
         return ertek
-
-class CelPublic(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-        
-    id: int
-    nev: str

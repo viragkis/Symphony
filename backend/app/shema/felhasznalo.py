@@ -25,22 +25,19 @@ class FelhasznaloCreate(BaseModel):
     magassag : Decimal | None = Field(default=None, gt=0, lt=250, max_digits=5, decimal_places=2)
     allergiak : str | None = Field(default=None, max_length=200)
 
+    jelszo : str = Field(min_length=8, max_length=128)
+
     @field_validator("szuletesi_datum")
     @classmethod
     def szul_datum_ellenorzes(cls, ertek):
         return _szuletesi_datum(ertek)
 
-    @field_validator("testsuly", "magassag")
-    @classmethod
-    def non_negative(cls, ertek):
-        if ertek < 0:
-            raise ValueError("Pozitiv ertek kell hogy legyen")
 
 #felhasznalo modositasa
 class FelhasznaloUpdate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    nev : str = Field(min_length=1, max_length=100)
+    nev : str | None = Field(default = None, min_length=1, max_length=100)
     szuletesi_datum : date | None = None
     testsuly : Decimal | None = Field(default=None, gt=0, lt=500, max_digits=5, decimal_places=2)
     magassag : Decimal | None = Field(default=None, gt=0, lt=250, max_digits=5, decimal_places=2)
@@ -51,10 +48,6 @@ class FelhasznaloUpdate(BaseModel):
     def szul_datum_ellenorzes(cls, ertek):
         return _szuletesi_datum(ertek)
 
-    @field_validator("testsuly", "magassag")
-    def non_negative(cls, ertek):
-        if ertek < 0:
-            raise ValueError("Pozitiv ertek kell hogy legyen")
 
 #amit a szerver vissazad
 class FelhasznaloPublic(BaseModel):
