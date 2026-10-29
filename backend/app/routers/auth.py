@@ -1,5 +1,3 @@
-from app.schemas.auth import LoginRequest
-from app.schemas.felhasznalo import FelhasznaloCreate, FelhasznaloPublic
 from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -7,6 +5,8 @@ from sqlalchemy.exc import IntegrityError
 from app.deps import CurrentUser, DbSession
 from app.models import Felhasznalo
 from app.security import hash_pwd, verify_pwd
+from app.shema.auth import LoginRequest
+from app.shema.felhasznalo import FelhasznaloCreate, FelhasznaloPublic
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 

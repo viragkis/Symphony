@@ -1,9 +1,9 @@
-from app.schemas.ciklus import CiklusCreate, CiklusPublic, CiklusUpdate
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app.deps import CurrentUser, DbSession
 from app.models import Ciklus
+from app.shema.ciklus import CiklusCreate, CiklusPublic, CiklusUpdate
 
 router = APIRouter(prefix="/api/ciklus", tags=["ciklus"])
 
