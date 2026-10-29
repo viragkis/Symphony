@@ -4,7 +4,6 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
 from app.deps import DbSession
-from app.routers import auth, ciklus, edzes, naplo
 from app.routers import ajanlo, auth, ciklus, edzes, naplo
 
 app = FastAPI(title="Symphony API")

@@ -1,9 +1,9 @@
 from datetime import date
 
+from app.ajanlo.fazis import fazis_becsles
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
-from app.ajanlo.fazis import fazis_becsles
 from app.deps import CurrentUser, DbSession
 from app.models import Ciklus, FazisBecsles
 from app.shema.napi_bejegyzes import FazisBecslesPublic
