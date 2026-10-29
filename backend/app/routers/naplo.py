@@ -1,6 +1,6 @@
 from datetime import date
 
-from app.shema.naplo import (
+from app.shema.napi_bejegyzes import (
     NapiBejegyzesCreate,
     NapiBejegyzesPublic,
     NapiBejegyzesUpdate,
