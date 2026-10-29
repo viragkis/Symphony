@@ -1,6 +1,7 @@
 #ciklus fazis megbecsulese - jelenleg egyszerubb verzio
 #alapul veszi a kezdo datumot, korabbi ciklusok hosszat
 from datetime import date
+
 from app.models.ciklus import Ciklus
 from app.models.konstansok import FAZISOK
 

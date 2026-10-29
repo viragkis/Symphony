@@ -1,15 +1,15 @@
 from datetime import date
 
-from app.shema.napi_bejegyzes import (
-    NapiBejegyzesCreate,
-    NapiBejegyzesPublic,
-    NapiBejegyzesUpdate,
-)
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app.deps import CurrentUser, DbSession
 from app.models import NapiBejegyzes
+from app.shema.napi_bejegyzes import (
+    NapiBejegyzesCreate,
+    NapiBejegyzesPublic,
+    NapiBejegyzesUpdate,
+)
 
 router = APIRouter(prefix="/api/naplo", tags=["naplo"])
 
