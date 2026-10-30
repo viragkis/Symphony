@@ -15,6 +15,13 @@ def edzes_ajanlas():
 def gyakorlatok():
     pass
 
+SULY_LEPES = 0.5   # egy "tetszik" ennyivel noveli, egy "nem_tetszik" ennyivel csokkenti a sulyt
+MIN_SULY = 0.2     # a nem kedvelt gyakorlat sem tunik el teljesen
+MAX_SULY = 3.0     # a kedvelt gyakorlat sem nyomja el a tobbit
+
+
+def suly(pont: int) -> float:
+    return min(MAX_SULY, max(MIN_SULY, 1 + SULY_LEPES * pont))
 
 def kedveltseg(db, felhasznalo_id: int) -> dict[int, int]:
     #gyakorlat_id -> (tetszik - nem_tetszik) pont a felhasznalo visszajelzeseibol.
