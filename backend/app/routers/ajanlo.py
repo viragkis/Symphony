@@ -1,6 +1,6 @@
 from datetime import date
 
-from app.ajanlo.fazis import fazis_becsles
+from app.ajanlas.fazis import fazis_becsles
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
