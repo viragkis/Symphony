@@ -29,3 +29,118 @@
     --shell-width: 430px;
     --nav-height: 76px;
 }
+
+/*padding kilog -> meret tartalmazza a paddinget es a keretet is*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh; /*dynamic view height*/
+  background: #efe8f2; /* a telefon-keret mogotti hatter nagyobb kepernyon */
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-primary) 45%, white);
+  outline-offset: 2px;
+}
+
+/* telefon-szeru oszlop kozepre igazitva */
+.shell {
+  position: relative;
+  max-width: var(--shell-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--c-bg);
+}
+
+@media (min-width: 480px) {
+  .shell {
+    box-shadow: 0 0 60px rgb(70 25 87 / 14%);
+  }
+}
+
+/* kozos elemek */
+.kartya {
+  background: var(--c-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.gomb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--c-primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gomb:hover:not(:disabled) {
+  background: var(--c-primary-strong);
+}
+
+.gomb:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.gomb--silent {
+  background: transparent;
+  color: var(--c-primary);
+  border: 1.5px solid var(--c-line);
+}
+
+.gomb--silent:hover:not(:disabled) {
+  background: var(--c-blush);
+}
