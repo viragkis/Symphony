@@ -16,13 +16,6 @@ export default defineConfig({
     },
   },
   server: {
-    host: true,
-    // GitHub Codespaces: az atiranyitott cim (xxx-5173.app.github.dev) is elerheto legyen
-    allowedHosts: ['.app.github.dev'],
-    // az /api hivasokat a backendnek adja tovabb, igy a bongeszonek egy origin van
-    // (nincs CORS, es a bejelentkezesi suti automatikusan megy)
-    proxy: {
-      '/api': 'http://localhost:9000',
-    },
+    proxy:{'/api': 'http://localhost:9000'},
   },
 })
