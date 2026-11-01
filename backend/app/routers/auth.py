@@ -43,6 +43,6 @@ def login(adat : LoginRequest, request : Request, db : DbSession):
 def logout(request:Request):
     request.session.clear()
 
-@router.post("/me", response_model=FelhasznaloPublic)
+@router.get("/me", response_model=FelhasznaloPublic)
 def me(felhasznalo : CurrentUser):
     return felhasznalo
