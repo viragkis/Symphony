@@ -3,8 +3,7 @@
 #izomcsoportok terhelese megegyezzen heti bontasban -- a celnel egy heti alkalom
 from sqlalchemy import case, func, select
 
-from app.models import AjanlasVisszajelzes, EdzestervGyakorlat
-#celok: 
+from app.models import AjanlasVisszajelzes, EdzestervGyakorlat, Gyakorlat, Edzesterv, Felhasznalo, FazisBecsles 
 
 
 def edzes_ajanlas():
@@ -12,13 +11,14 @@ def edzes_ajanlas():
 
 #visszaadja a gyakorlatok listat (fazis, eszkoz alapjan) -> ebbol lesznek kivalasztva izomcsoport alapjan
 #egyedul ez fer az adatbazishoz
-def gyakorlatok():
+def gyakorlatok(felhasznalo : Felhasznalo)-> list[Gyakorlat]:
     pass
+
+
 
 SULY_LEPES = 0.5   # egy "tetszik" ennyivel noveli, egy "nem_tetszik" ennyivel csokkenti a sulyt
 MIN_SULY = 0.2     # a nem kedvelt gyakorlat sem tunik el teljesen
 MAX_SULY = 3.0     # a kedvelt gyakorlat sem nyomja el a tobbit
-
 
 def suly(pont: int) -> float:
     return min(MAX_SULY, max(MIN_SULY, 1 + SULY_LEPES * pont))
