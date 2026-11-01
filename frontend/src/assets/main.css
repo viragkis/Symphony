@@ -1,0 +1,31 @@
+/*szinek es meretek: */
+:root{
+    --c-bg: #fdf9f3; /*hatter*/
+    --c-card: #ffffff;
+    --c-primary: #a020c8;
+    --c-primary-strong: #8a17ab;
+    --c-lilac: #b860c5;
+    --c-blush: #f9f0f1;
+    --c-line: #e7e0e9;
+    --c-muted: #7a6f82;
+    --c-inactive: #ae9cb7;
+    --c-text: #181820;
+    --c-plum: #461957;
+    --c-error: #b3261e;
+    --c-error-bg: #fdecea;
+
+    --c-fazis-menstruacio: #c58fcd;
+    --c-fazis-follikularis: #8e8bc4;
+    --c-fazis-ovulacio: #a020c8;
+    --c-fazis-lutealis: #463a5c;
+
+    --radius-card: 22px;
+    --radius-control: 16px;
+    --shadow-card: 0 1px 2px rgb(70 25 87 / 6%), 0 8px 24px rgb(70 25 87 / 7%);
+
+    --font-display: 'Fraunces Variable', Georgia, serif;
+    --font-body: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --shell-width: 430px;
+    --nav-height: 76px;
+}
