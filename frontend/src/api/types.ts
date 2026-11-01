@@ -11,6 +11,7 @@ export interface Felhasznalo {
   regisztracio_datum: string
 }
 
+//FelhasznaloPublic
 export interface RegisztraciosAdat {
   nev: string
   email: string
