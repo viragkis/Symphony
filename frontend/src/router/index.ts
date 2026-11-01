@@ -2,8 +2,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { useAuthStore } from '@/stores/auth'
-import { routes } from 'vue-router/auto-routes'
-import { B } from 'vue-router/dist/index-u4XkZVDG.js'
 
 declare module 'vue-router'
 {
