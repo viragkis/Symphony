@@ -36,7 +36,7 @@ const router = createRouter(
             {
                 //also navigacio
                 path : '/',
-                component : () => import('@/layouts/Applayout.vue'),
+                component : () => import('@/layouts/AppLayout.vue'),
                 children : 
                 [
                     {
