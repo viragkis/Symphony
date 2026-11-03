@@ -44,7 +44,7 @@ async function bejelentkezes() {
             <button class="gomb" type="submit" :disabled="kuldes">{{ kuldes ? 'Belépés...' : 'Bejelentkezés' }}</button>
         </form>
         <template #lab>
-            Még nincs fiókod? <RouterLink :to="{ name: 'regisztracio' }">Regisztráció</RouterLink>
+            Még nincs fiókod? <RouterLink :to="{ name: '/regisztracio' }">Regisztráció</RouterLink>
         </template>
     </AuthForm>
 </template>

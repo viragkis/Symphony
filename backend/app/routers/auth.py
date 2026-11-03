@@ -24,7 +24,7 @@ def register(adat : FelhasznaloCreate, db : DbSession):
     except IntegrityError: #ket egyideju regisztracio ugyanazzal az emaillel
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "ez az email mar foglalt")
-    db.refresh()
+    
     return uj_felhasznalo
 
 @router.post("/login", response_model=FelhasznaloPublic)

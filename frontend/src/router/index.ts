@@ -76,7 +76,7 @@ router.beforeEach(async (to) =>
 
         if(!auth.user)
         {
-            return {name : 'bejelentkezes', query : {vissza : to.fullPath}}
+            return {name : '/bejelentkezes'}
         }
         return true
     }

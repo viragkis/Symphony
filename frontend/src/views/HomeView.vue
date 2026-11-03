@@ -7,7 +7,7 @@ const router = useRouter()
 
 async function kilepes() {
   await auth.kijelentkezes()
-  await router.push({ name: 'bejelentkezes' })
+  await router.push({ name: '/bejelentkezes' })
 }
 </script>
 
