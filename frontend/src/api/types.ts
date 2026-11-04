@@ -17,3 +17,15 @@ export interface RegisztraciosAdat {
   email: string
   jelszo: string
 }
+
+// A backend FazisReszletek semaja (GET /api/fazis)
+export interface FazisReszletek {
+  datum: string
+  fazis: FazisKulcs
+  ciklus_nap: number
+  ciklus_hossz: number
+  kovetkezo_fazis: FazisKulcs
+  napok_a_kovetkezoig: number
+}
+
+export type FazisKulcs = 'menstruacio' | 'follikularis' | 'ovulacio' | 'lutealis'

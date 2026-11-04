@@ -7,7 +7,6 @@ from app.models.ciklus import Ciklus
 from app.models.konstansok import FAZISOK
 
 
-
 @dataclass
 class FazisEredmeny:
     fazis: str

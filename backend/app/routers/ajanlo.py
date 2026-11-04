@@ -25,7 +25,7 @@ def fazis_lekerdezes(felhasznalo: CurrentUser, db: DbSession, datum: date | None
     try:
         eredmeny = fazis_becsles(ciklusok, ciklusok[0].kezdo_datum, datum)
     except ValueError as hiba:
-        raise HTTPException(402, str(hiba))
+        raise HTTPException(422, str(hiba))
 
     # felhasznalonkent es naponkent egy sor van: van mar -> frissit, nincs -> uj
     becsles = db.scalar(select(FazisBecsles).where(FazisBecsles.felhasznalo_id == felhasznalo.id, FazisBecsles.datum == datum))
@@ -36,7 +36,7 @@ def fazis_lekerdezes(felhasznalo: CurrentUser, db: DbSession, datum: date | None
         becsles.fazis = eredmeny.fazis
     db.commit()
     db.refresh(becsles)
-    
+
     alap = FazisBecslesPublic.model_validate(becsles).model_dump()
     return FazisReszletek(
         **alap,
