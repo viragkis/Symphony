@@ -47,4 +47,9 @@ class FazisBecslesPublic(BaseModel):
     datum : date
     fazis : str
     bizonyossag : Decimal | None = Field(ge=0, le=1)
-    
+
+class FazisReszletek(FazisBecslesPublic):
+    ciklus_nap: int
+    ciklus_hossz: int
+    kovetkezo_fazis: str
+    napok_a_kovetkezoig: int

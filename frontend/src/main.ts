@@ -13,5 +13,5 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 
-router.onError((hiba) => console.error('ROUTER HIBA:', hiba))
+//router.onError((hiba) => console.error('ROUTER HIBA:', hiba))
 app.mount('#app')

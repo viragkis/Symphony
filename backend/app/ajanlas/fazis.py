@@ -1,12 +1,22 @@
 #ciklus fazis megbecsulese - jelenleg egyszerubb verzio
 #alapul veszi a kezdo datumot, korabbi ciklusok hosszat
 from datetime import date
+from dataclasses import dataclass
 
 from app.models.ciklus import Ciklus
 from app.models.konstansok import FAZISOK
 
 
-def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> str:
+
+@dataclass
+class FazisEredmeny:
+    fazis: str
+    ciklus_nap: int
+    ciklus_hossz: int          # a becsült átlag (kerekítve)
+    kovetkezo_fazis: str
+    napok_a_kovetkezoig: int
+
+def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEredmeny:
     atlag_hossz_lista: list[int] = []
     for eddig in korabbiak:
         if eddig.hossz_nap is None or eddig.kezdo_datum == kezdes or eddig.hossz_nap not in range(21,45): #irrealisztikus adatok igy nem torzitanak
@@ -25,6 +35,28 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> str:
     #kiszamoljuk melyik nap vagyunk
     ciklus_nap = (nap - kezdes).days + 1
 
+    fazis = fazis_napra(ciklus_nap, atlagos_hossz, becsult_ovulacio)
+
+    #kovetkezo fazis -> tudni kell hány nap van még hátra a ciklusból - abra frontenden
+    if fazis == FAZISOK[3]:
+    # luteálisból a menstruáció jön, a (hossz + 1). napon
+        kovetkezo = FAZISOK[0]
+        napok = max(0, round(atlagos_hossz) + 1 - ciklus_nap)
+    else:
+        elore = ciklus_nap + 1
+        while fazis_napra(elore, atlagos_hossz, becsult_ovulacio) == fazis:
+            elore += 1
+        kovetkezo = fazis_napra(elore, atlagos_hossz, becsult_ovulacio)
+        napok = elore - ciklus_nap
+
+    return FazisEredmeny(
+    fazis=fazis,
+    ciklus_nap=ciklus_nap,
+    ciklus_hossz=round(atlagos_hossz),
+    kovetkezo_fazis=kovetkezo,
+    napok_a_kovetkezoig=napok,)
+
+def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int) -> str:
     if ciklus_nap <= 0:
         raise ValueError("kezdes elotti idopont")
     elif ciklus_nap in range(1, 7):
@@ -38,4 +70,4 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> str:
     else:
         fazis = FAZISOK[3] #luteális
 
-    return fazis #FazisBecsles.fazis
+    return fazis

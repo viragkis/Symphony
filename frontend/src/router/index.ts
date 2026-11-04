@@ -39,18 +39,18 @@ const router = createRouter(
                 [
                     {
                         path : '',
-                        name : 'kezdolap',
+                        name : 'Kezdőlap',
                         component : () => import('@/views/HomeView.vue'),
                     },
                     {
                         path : 'mozgas',
-                        name : 'mozgas',
+                        name : 'Mozgás',
                         component : () => import('@/views/PlaceHolderView.vue'),
                         meta : {cim : 'mozgas', leiras : 'itt jelenik meg a mai mozgásterved'},
                     },
                     {
                         path : 'riport',
-                        name : 'riport',
+                        name : 'Riport',
                         component : () => import('@/views/PlaceHolderView.vue'),
                         meta : {cim : 'riport', leiras : 'itt látod majd a havi áttekintésedet'},
                     },

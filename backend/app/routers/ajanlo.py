@@ -6,12 +6,12 @@ from sqlalchemy import select
 
 from app.deps import CurrentUser, DbSession
 from app.models import Ciklus, FazisBecsles
-from app.shema.napi_bejegyzes import FazisBecslesPublic
+from app.shema.napi_bejegyzes import FazisBecslesPublic, FazisReszletek
 
 router = APIRouter(prefix="/api", tags=["ajanlo"])
 
 
-@router.get("/fazis", response_model=FazisBecslesPublic)
+@router.get("/fazis", response_model=FazisReszletek)
 def fazis_lekerdezes(felhasznalo: CurrentUser, db: DbSession, datum: date | None = None):
     if datum is None:
         datum = date.today()
@@ -23,17 +23,25 @@ def fazis_lekerdezes(felhasznalo: CurrentUser, db: DbSession, datum: date | None
         raise HTTPException(status.HTTP_404_NOT_FOUND, "nincs rogzitett ciklus erre a napra")
     
     try:
-        fazis = fazis_becsles(ciklusok, ciklusok[0].kezdo_datum, datum)
+        eredmeny = fazis_becsles(ciklusok, ciklusok[0].kezdo_datum, datum)
     except ValueError as hiba:
         raise HTTPException(402, str(hiba))
 
     # felhasznalonkent es naponkent egy sor van: van mar -> frissit, nincs -> uj
     becsles = db.scalar(select(FazisBecsles).where(FazisBecsles.felhasznalo_id == felhasznalo.id, FazisBecsles.datum == datum))
     if becsles is None:
-        becsles = FazisBecsles(felhasznalo_id = felhasznalo.id, datum=datum, fazis=fazis)
+        becsles = FazisBecsles(felhasznalo_id = felhasznalo.id, datum=datum, fazis=eredmeny.fazis)
         db.add(becsles)
     else:
-        becsles.fazis = fazis
+        becsles.fazis = eredmeny.fazis
     db.commit()
     db.refresh(becsles)
-    return becsles
+    
+    alap = FazisBecslesPublic.model_validate(becsles).model_dump()
+    return FazisReszletek(
+        **alap,
+        ciklus_nap= eredmeny.ciklus_nap,
+        ciklus_hossz=eredmeny.ciklus_hossz,
+        kovetkezo_fazis = eredmeny.kovetkezo_fazis,
+        napok_a_kovetkezoig=eredmeny.napok_a_kovetkezoig,
+    )
