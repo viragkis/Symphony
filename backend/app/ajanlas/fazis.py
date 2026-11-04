@@ -7,6 +7,12 @@ from app.models.ciklus import Ciklus
 from app.models.konstansok import FAZISOK
 
 
+@dataclass 
+class Szakasz:
+    fazis : str
+    kezdo_nap : int
+    hossz : int
+
 @dataclass
 class FazisEredmeny:
     fazis: str
@@ -14,6 +20,7 @@ class FazisEredmeny:
     ciklus_hossz: int          # a becsült átlag (kerekítve)
     kovetkezo_fazis: str
     napok_a_kovetkezoig: int
+    szakaszok : list[Szakasz]
 
 def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEredmeny:
     atlag_hossz_lista: list[int] = []
@@ -53,7 +60,8 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEr
     ciklus_nap=ciklus_nap,
     ciklus_hossz=round(atlagos_hossz),
     kovetkezo_fazis=kovetkezo,
-    napok_a_kovetkezoig=napok,)
+    napok_a_kovetkezoig=napok,
+    szakaszok=fazis_szakaszok(atlagos_hossz, becsult_ovulacio))
 
 def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int) -> str:
     if ciklus_nap <= 0:
@@ -70,3 +78,15 @@ def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int) ->
         fazis = FAZISOK[3] #luteális
 
     return fazis
+
+def fazis_szakaszok(atlagos_hossz: float, becsult_ovulacio: int) -> list[Szakasz]:
+    """A teljes ciklus fázisokra bontva: napról napra végigmegy, és az egymás
+    utáni azonos fázisú napokat egy szakaszba fűzi."""
+    szakaszok: list[Szakasz] = []
+    for nap in range(1, round(atlagos_hossz) + 1):
+        fazis = fazis_napra(nap, atlagos_hossz, becsult_ovulacio)
+        if szakaszok and szakaszok[-1].fazis == fazis:
+            szakaszok[-1].hossz += 1
+        else:
+            szakaszok.append(Szakasz(fazis, nap, 1))
+    return szakaszok

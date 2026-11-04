@@ -1,5 +1,5 @@
 from datetime import date
-
+from dataclasses import asdict
 from app.ajanlas.fazis import fazis_becsles
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
@@ -44,4 +44,5 @@ def fazis_lekerdezes(felhasznalo: CurrentUser, db: DbSession, datum: date | None
         ciklus_hossz=eredmeny.ciklus_hossz,
         kovetkezo_fazis = eredmeny.kovetkezo_fazis,
         napok_a_kovetkezoig=eredmeny.napok_a_kovetkezoig,
+        szakaszok=[asdict(sz) for sz in eredmeny.szakaszok],
     )

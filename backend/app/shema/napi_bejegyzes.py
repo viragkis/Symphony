@@ -48,6 +48,11 @@ class FazisBecslesPublic(BaseModel):
     fazis : str
     bizonyossag : Decimal | None = Field(ge=0, le=1)
 
+class SzakaszPublic(BaseModel):
+    fazis: str
+    kezdo_nap: int
+    hossz: int
+
 class FazisReszletek(FazisBecslesPublic):
     ciklus_nap: int
     ciklus_hossz: int
