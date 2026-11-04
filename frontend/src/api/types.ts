@@ -29,3 +29,21 @@ export interface FazisReszletek {
 }
 
 export type FazisKulcs = 'menstruacio' | 'follikularis' | 'ovulacio' | 'lutealis'
+
+// A backend napi bejegyzes semaja (/api/naplo)
+export interface NapiBejegyzes {
+  id: number
+  datum: string
+  hangulat: number | null
+  energiaszint: number | null
+  tunetek: string | null
+  jegyzet: string | null
+}
+
+/** Amit a mentesnel kuldunk: az ures mezok null-lak lesznek. */
+export interface NapiAdat {
+  hangulat: number | null
+  energiaszint: number | null
+  tunetek: string | null
+  jegyzet: string | null
+}

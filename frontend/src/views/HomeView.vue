@@ -7,10 +7,13 @@ import FazisGyuru from '@/components/FazisGyuru.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useFazisStore } from '@/stores/fazis'
 import { FAZIS_INFO, kovetkezoSzoveg } from '@/utils/fazisok'
+import NapiBejegyzesKartya from '@/components/NapiBejegyzesKartya.vue'
+import { useNaploStore } from '@/stores/naplo'
 
 const auth = useAuthStore()
 const fazis = useFazisStore()
 const router = useRouter()
+const naplo = useNaploStore()
 
 const ma = new Date().toLocaleDateString('hu-HU', {
   weekday: 'long',
@@ -20,7 +23,11 @@ const ma = new Date().toLocaleDateString('hu-HU', {
 
 const info = computed(() => (fazis.adat ? FAZIS_INFO[fazis.adat.fazis] : null))
 
-onMounted(() => fazis.betoltes())
+onMounted(() => {
+  fazis.betoltes()
+  // ha a napi bejegyzes nem toltheto be, az urlap ures marad; ez nem blokkolja az oldalt
+  naplo.betoltes().catch(() => {})
+})
 
 async function kilepes() {
   await auth.kijelentkezes()
@@ -64,6 +71,7 @@ async function kilepes() {
         {{ kovetkezoSzoveg(fazis.adat.kovetkezo_fazis, fazis.adat.napok_a_kovetkezoig) }}
       </p>
     </article>
+    <NapiBejegyzesKartya v-if="fazis.allapot === 'kesz'" />
 
     <button class="gomb gomb--csendes" type="button" @click="kilepes">Kijelentkezés</button>
   </section>

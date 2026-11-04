@@ -14,6 +14,6 @@ import BottomNav from '@/components/BottomNav.vue'
 <style scoped>
     .tartalom
     {
-        padding : 24px 20px calc(var(--nav-height)+24px)
+        padding : 24px 20px calc(var(--nav-height) + 24px)
     }
 </style>
