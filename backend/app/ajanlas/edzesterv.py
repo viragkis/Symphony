@@ -4,15 +4,18 @@
 from sqlalchemy import case, func, select
 
 from app.models import AjanlasVisszajelzes, EdzestervGyakorlat, Gyakorlat, Edzesterv, Felhasznalo, FazisBecsles 
+from app.models.konstansok import ESZKOZOK
+from app.deps import CurrentUser, DbSession
 
 
 def edzes_ajanlas():
     pass
 
-#visszaadja a gyakorlatok listat (fazis, eszkoz alapjan) -> ebbol lesznek kivalasztva izomcsoport alapjan
+#visszaadja a gyakorlatok listat (eszkoz alapjan) -> ebbol lesznek kivalasztva izomcsoport alapjan - majd fazis alapján 
 #egyedul ez fer az adatbazishoz
-def gyakorlatok(felhasznalo : Felhasznalo)-> list[Gyakorlat]:
-    pass
+#def gyakorlatok(felhasznalo : CurrentUser, eszkozok : list[str] | None = None, db : DbSession)-> list[Gyakorlat]:
+    #if eszkozok is not None:
+    #pass
 
 
 

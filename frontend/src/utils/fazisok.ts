@@ -1,37 +1,56 @@
 import type { FazisKulcs } from '@/api/types'
 
 interface FazisInfo {
+  /** rovid nev a jelmagyarazathoz */
+  rovid: string
+  /** a gyuru kozepen megjeleno nev */
   nev: string
   szin: string
-  leiras: string
+  tipp: { cim: string; szoveg: string }
 }
 
 export const FAZIS_INFO: Record<FazisKulcs, FazisInfo> = {
   menstruacio: {
-    nev: 'Menstruáció',
+    rovid: 'Menstruáció',
+    nev: 'Menstruációs fázis',
     szin: 'var(--c-fazis-menstruacio)',
-    leiras: 'Most a pihenésé a főszerep, a kímélő mozgás jól esik.',
+    tipp: {
+      cim: 'Ma a pihenés a főszereplő.',
+      szoveg:
+        'A hormonszintek mélyponton vannak, ezért a könnyebb mozgás és az ásványi anyagokban gazdag étrend esik jól.',
+    },
   },
   follikularis: {
+    rovid: 'Follikuláris',
     nev: 'Follikuláris fázis',
     szin: 'var(--c-fazis-follikularis)',
-    leiras: 'Növekvő energia: jó időszak az új dolgok kipróbálására.',
+    tipp: {
+      cim: 'Ma erősödik az energiád.',
+      szoveg:
+        'Az ösztrogén emelkedése miatt jól bírod az új terheléseket, és gyorsabban fejlődhet az erőd.',
+    },
   },
   ovulacio: {
-    nev: 'Ovuláció',
+    rovid: 'Ovuláció',
+    nev: 'Ovulációs fázis',
     szin: 'var(--c-fazis-ovulacio)',
-    leiras: 'Az energiaszinted a csúcson lehet, jöhet az intenzívebb edzés.',
+    tipp: {
+      cim: 'Ma a legerősebb napod.',
+      szoveg:
+        'Az ösztrogén- és tesztoszteronszint csúcsa miatt a HIIT és a funkcionális edzés is jól megy.',
+    },
   },
   lutealis: {
+    rovid: 'Luteális',
     nev: 'Luteális fázis',
     szin: 'var(--c-fazis-lutealis)',
-    leiras: 'Lassabb tempó: a közepes és könnyebb mozgás működik jól.',
+    tipp: {
+      cim: 'Ma lassíthatsz a tempón.',
+      szoveg:
+        'A progeszteron miatt a közepes és könnyebb edzés, valamint a lassú felszívódású szénhidrátok működnek jól.',
+    },
   },
 }
 
-export function kovetkezoSzoveg(kovetkezo: FazisKulcs, napok: number): string {
-  const nev = FAZIS_INFO[kovetkezo].nev
-  if (napok <= 0) return `${nev} bármikor kezdődhet`
-  if (napok === 1) return `Holnap kezdődik: ${nev}`
-  return `${napok} nap múlva kezdődik: ${nev}`
-}
+/** A jelmagyarazat sorrendje (a ciklus menete szerint). */
+export const FAZIS_SORREND: FazisKulcs[] = ['menstruacio', 'follikularis', 'ovulacio', 'lutealis']

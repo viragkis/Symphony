@@ -22,6 +22,8 @@ VISSZAJELZES_TIPUSOK = ("recept", "edzesterv")
 
 ERTEKELESEK = ("tetszik", "nem_tetszik")
 
+ESZKOZOK = ("kezisulyzo", "edzoterem")
+
 
 def in_lista(oszlop: str, ertekek: tuple[str, ...]) -> str:
     """CHECK-feltetel szovegkent, pl. "fazis IN ('a', 'b')"."""

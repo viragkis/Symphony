@@ -1,37 +1,61 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import type { Szakasz } from '@/api/types'
+import { FAZIS_INFO } from '@/utils/fazisok'
+
 const props = defineProps<{
+  szakaszok: Szakasz[]
   nap: number
-  hossz: number
-  szin: string
 }>()
 
 const SUGAR = 88
 const KORFOGAT = 2 * Math.PI * SUGAR
+const KOZ = 3 // a szakaszok kozotti res (px, a 200-as nezetben)
 
-// a kitoltott resz aranya; ha a ciklus kesik (nap > hossz), a gyuru tele marad
-const aranyBeallitva = computed(() => Math.min(Math.max(props.nap / props.hossz, 0), 1))
-const kitoltes = computed(() => `${aranyBeallitva.value * KORFOGAT} ${KORFOGAT}`)
+const osszes = computed(() => props.szakaszok.reduce((osszeg, sz) => osszeg + sz.hossz, 0))
+
+// minden szakasz egy kor-iv: a "dasharray" a lathato hossz, a "dashoffset" a kezdopont, nem oszt 0val
+const ivek = computed(() =>
+  osszes.value === 0
+    ? []
+    : props.szakaszok.map((sz) => ({
+        kulcs: sz.fazis,
+        szin: FAZIS_INFO[sz.fazis].szin,
+        hossz: Math.max((sz.hossz / osszes.value) * KORFOGAT - KOZ, 0),
+        eltolas: -((sz.kezdo_nap - 1) / osszes.value) * KORFOGAT,
+      })),
+)
+
+// a jelolo a mai nap kozepen all; a gyurut ugy forgatjuk, hogy a jelolo mindig felul legyen
+const arany = computed(() => Math.min(Math.max((props.nap - 0.5) / osszes.value, 0), 1))
+const forgatas = computed(() => `rotate(${-90 - arany.value * 360}deg)`)
 </script>
 
 <template>
-  <div class="gyuru" role="img" :aria-label="`A ciklus ${nap}. napja, ${hossz} napból`">
-    <svg viewBox="0 0 200 200" class="gyuru__svg" aria-hidden="true">
+  <div class="gyuru">
+    <svg
+      viewBox="0 0 200 200"
+      class="gyuru__svg"
+      :style="{ transform: forgatas }"
+      aria-hidden="true"
+    >
       <circle class="gyuru__sin" cx="100" cy="100" :r="SUGAR" />
       <circle
-        class="gyuru__ertek"
+        v-for="iv in ivek"
+        :key="iv.kulcs"
+        class="gyuru__iv"
         cx="100"
         cy="100"
         :r="SUGAR"
-        :stroke="szin"
-        :stroke-dasharray="kitoltes"
+        :stroke="iv.szin"
+        :stroke-dasharray="`${iv.hossz} ${KORFOGAT}`"
+        :stroke-dashoffset="iv.eltolas"
       />
     </svg>
+    <span v-if="osszes > 0" class="gyuru__jelolo" aria-hidden="true"></span>
     <div class="gyuru__kozep">
-      <span class="gyuru__felirat">Ciklus napja</span>
-      <span class="gyuru__nap">{{ nap }}</span>
-      <span class="gyuru__hossz">{{ hossz }} napból</span>
+      <slot />
     </div>
   </div>
 </template>
@@ -39,25 +63,36 @@ const kitoltes = computed(() => `${aranyBeallitva.value * KORFOGAT} ${KORFOGAT}`
 <style scoped>
 .gyuru {
   position: relative;
-  width: 220px;
+  width: 260px;
   margin: 0 auto;
 }
 .gyuru__svg {
   display: block;
   width: 100%;
-  transform: rotate(-90deg);
+  transition: transform 0.7s ease;
 }
-.gyuru__sin,
-.gyuru__ertek {
+.gyuru__iv {
+  fill: none;
+  stroke-width: 14;
+}
+.gyuru__sin {
   fill: none;
   stroke-width: 14;
 }
 .gyuru__sin {
   stroke: var(--c-line);
 }
-.gyuru__ertek {
-  stroke-linecap: round;
-  transition: stroke-dasharray 0.6s ease;
+.gyuru__jelolo {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border: 5px solid var(--c-primary);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(70 25 87 / 25%);
 }
 .gyuru__kozep {
   position: absolute;
@@ -66,17 +101,6 @@ const kitoltes = computed(() => `${aranyBeallitva.value * KORFOGAT} ${KORFOGAT}`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-.gyuru__felirat,
-.gyuru__hossz {
-  color: var(--c-muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-.gyuru__nap {
-  font-family: var(--font-display);
-  font-size: 64px;
-  font-weight: 600;
-  line-height: 1;
+  text-align: center;
 }
 </style>

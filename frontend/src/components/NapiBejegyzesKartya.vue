@@ -14,6 +14,7 @@ const TUNETEK = [
   'Hangulatingadozás',
   'Étvágyváltozás',
   'Pattanás',
+  'Édesség-vágy'
 ]
 
 const naplo = useNaploStore()

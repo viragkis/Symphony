@@ -1,26 +1,22 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import CiklusKezdetUrlap from '@/components/CiklusKezdetUrlap.vue'
 import FazisGyuru from '@/components/FazisGyuru.vue'
+import NapiBejegyzesKartya from '@/components/NapiBejegyzesKartya.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useFazisStore } from '@/stores/fazis'
-import { FAZIS_INFO, kovetkezoSzoveg } from '@/utils/fazisok'
-import NapiBejegyzesKartya from '@/components/NapiBejegyzesKartya.vue'
 import { useNaploStore } from '@/stores/naplo'
+import { FAZIS_INFO, FAZIS_SORREND } from '@/utils/fazisok'
 
 const auth = useAuthStore()
 const fazis = useFazisStore()
-const router = useRouter()
 const naplo = useNaploStore()
+const router = useRouter()
 
-const ma = new Date().toLocaleDateString('hu-HU', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-})
-
+const menuNyitva = ref(false)
+const monogram = computed(() => (auth.user?.nev ?? '?').trim().charAt(0).toUpperCase())
 const info = computed(() => (fazis.adat ? FAZIS_INFO[fazis.adat.fazis] : null))
 
 onMounted(() => {
@@ -37,9 +33,25 @@ async function kilepes() {
 
 <template>
   <section class="oldal">
-    <header>
-      <p class="oldal__datum">{{ ma }}</p>
-      <h1>Szia, {{ auth.user?.nev }}!</h1>
+    <header class="fej">
+      <div>
+        <p class="fej__koszon">Szia</p>
+        <h1>{{ auth.user?.nev }} <span aria-hidden="true"></span></h1>
+      </div>
+      <div class="fiok">
+        <button
+          type="button"
+          class="avatar"
+          aria-label="Fiók menü"
+          :aria-expanded="menuNyitva"
+          @click="menuNyitva = !menuNyitva"
+        >
+          {{ monogram }}
+        </button>
+        <div v-if="menuNyitva" class="fiok__menu kartya">
+          <button class="gomb gomb--csendes" type="button" @click="kilepes">Kijelentkezés</button>
+        </div>
+      </div>
     </header>
 
     <p v-if="fazis.allapot === 'toltes'" class="oldal__toltes">Betöltés…</p>
@@ -63,17 +75,41 @@ async function kilepes() {
       </button>
     </div>
 
-    <article v-else-if="fazis.adat && info" class="kartya fazis">
-      <FazisGyuru :nap="fazis.adat.ciklus_nap" :hossz="fazis.adat.ciklus_hossz" :szin="info.szin" />
-      <h2 class="fazis__nev">{{ info.nev }}</h2>
-      <p class="fazis__leiras">{{ info.leiras }}</p>
-      <p class="fazis__kovetkezo">
-        {{ kovetkezoSzoveg(fazis.adat.kovetkezo_fazis, fazis.adat.napok_a_kovetkezoig) }}
-      </p>
-    </article>
-    <NapiBejegyzesKartya v-if="fazis.allapot === 'kesz'" />
+    <template v-else-if="fazis.adat && info">
+      <div class="gyuru-blokk">
+        <FazisGyuru :szakaszok="fazis.adat.szakaszok ?? []" :nap="fazis.adat.ciklus_nap">
+          <span class="kozep__nap">{{ fazis.adat.ciklus_nap }}</span>
+          <span class="kozep__hossz">{{ fazis.adat.ciklus_hossz }} napos ciklus</span>
+          <span class="kozep__fazis">{{ info.nev }}</span>
+        </FazisGyuru>
 
-    <button class="gomb gomb--csendes" type="button" @click="kilepes">Kijelentkezés</button>
+        <ul class="jelmagyarazat">
+          <li v-for="k in FAZIS_SORREND" :key="k" class="jelmagyarazat__elem">
+            <span class="jelmagyarazat__pont" :style="{ background: FAZIS_INFO[k].szin }"></span>
+            {{ FAZIS_INFO[k].rovid }}
+          </li>
+        </ul>
+      </div>
+
+      <article class="kartya tipp">
+        <span class="tipp__ikon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path
+              d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <p>
+          <strong>{{ info.tipp.cim }}</strong> {{ info.tipp.szoveg }}
+        </p>
+      </article>
+
+      <NapiBejegyzesKartya />
+    </template>
   </section>
 </template>
 
@@ -82,37 +118,107 @@ async function kilepes() {
   display: grid;
   gap: 20px;
 }
-.oldal__datum {
+.fej {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.fej__koszon {
   color: var(--c-muted);
-  font-size: 14px;
   font-weight: 600;
 }
-.oldal__datum::first-letter {
-  text-transform: uppercase;
+.fiok {
+  position: relative;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-lilac), var(--c-primary));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fiok__menu {
+  position: absolute;
+  right: 0;
+  top: 56px;
+  z-index: 5;
+  width: 190px;
+  padding: 8px;
 }
 .oldal__toltes {
   color: var(--c-muted);
 }
-.fazis {
+.gyuru-blokk {
   display: grid;
-  gap: 8px;
-  justify-items: center;
-  text-align: center;
-  padding: 28px 20px;
+  gap: 20px;
+  padding-top: 8px;
 }
-.fazis__nev {
-  margin-top: 12px;
+.kozep__nap {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1;
 }
-.fazis__leiras {
+.kozep__hossz {
+  margin-top: 4px;
   color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.fazis__kovetkezo {
-  margin-top: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
+.kozep__fazis {
+  margin-top: 6px;
+  color: var(--c-primary);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 600;
+}
+.jelmagyarazat {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jelmagyarazat__elem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.jelmagyarazat__pont {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.tipp {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.tipp__ikon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   background: var(--c-blush);
   color: var(--c-primary);
-  font-size: 13px;
-  font-weight: 700;
+}
+.tipp strong {
+  color: var(--c-primary);
 }
 </style>

@@ -58,3 +58,4 @@ class FazisReszletek(FazisBecslesPublic):
     ciklus_hossz: int
     kovetkezo_fazis: str
     napok_a_kovetkezoig: int
+    szakaszok : list[SzakaszPublic]

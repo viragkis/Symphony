@@ -26,6 +26,12 @@ export interface FazisReszletek {
   ciklus_hossz: number
   kovetkezo_fazis: FazisKulcs
   napok_a_kovetkezoig: number
+  szakaszok : Szakasz[]
+}
+export interface Szakasz {
+  fazis: FazisKulcs
+  kezdo_nap: number
+  hossz: number
 }
 
 export type FazisKulcs = 'menstruacio' | 'follikularis' | 'ovulacio' | 'lutealis'
