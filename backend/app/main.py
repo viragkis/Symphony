@@ -4,7 +4,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
 from app.deps import DbSession
-from app.routers import ajanlo, auth, ciklus, edzes, naplo
+from app.routers import ajanlo, auth, ciklus, edzes, naplo, riport
 
 app = FastAPI(title="Symphony API")
 
@@ -22,6 +22,7 @@ app.include_router(ciklus.router)
 app.include_router(naplo.router)
 app.include_router(edzes.router)
 app.include_router(ajanlo.router)
+app.include_router(riport.router)
 
 @app.get("/api/health")
 def health(db: DbSession):
