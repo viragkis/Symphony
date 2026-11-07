@@ -11,7 +11,7 @@ export const useNaploStore = defineStore('naplo', () => {
   /** A mai bejegyzes lekerdezese (a lista legfeljebb egy elemu). */
   async function betoltes() {
     const ma = maiDatum()
-    const lista = await api.get<NapiBejegyzes[]>('/api/naplo?tol=${ma}&ig=${ma}')
+    const lista = await api.get<NapiBejegyzes[]>(`/api/naplo?tol=${ma}&ig=${ma}`)
     bejegyzes.value = lista[0] ?? null
   }
 

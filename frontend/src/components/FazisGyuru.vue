@@ -63,7 +63,7 @@ const forgatas = computed(() => `rotate(${-90 - arany.value * 360}deg)`)
 <style scoped>
 .gyuru {
   position: relative;
-  width: 260px;
+  width: min(100%, 320px);
   margin: 0 auto;
 }
 .gyuru__svg {

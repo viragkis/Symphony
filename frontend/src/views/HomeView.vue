@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 
 import CiklusKezdetUrlap from '@/components/CiklusKezdetUrlap.vue'
 import FazisGyuru from '@/components/FazisGyuru.vue'
@@ -49,6 +49,7 @@ async function kilepes() {
           {{ monogram }}
         </button>
         <div v-if="menuNyitva" class="fiok__menu kartya">
+          <RouterLink class="fiok__link" to="/ciklusok">Ciklusaim</RouterLink>
           <button class="gomb gomb--csendes" type="button" @click="kilepes">Kijelentkezés</button>
         </div>
       </div>
@@ -89,6 +90,7 @@ async function kilepes() {
             {{ FAZIS_INFO[k].rovid }}
           </li>
         </ul>
+        <RouterLink class="ciklus-link" to="/ciklusok">Megjött a menstruációm</RouterLink>
       </div>
 
       <article class="kartya tipp">
@@ -149,6 +151,28 @@ async function kilepes() {
   z-index: 5;
   width: 190px;
   padding: 8px;
+}
+.fiok__menu {
+  display: grid;
+  gap: 4px;
+}
+.fiok__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.fiok__link:hover {
+  background: var(--c-blush);
+  text-decoration: none;
+}
+.ciklus-link {
+  justify-self: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--c-blush);
+  font-size: 14px;
 }
 .oldal__toltes {
   color: var(--c-muted);

@@ -53,3 +53,34 @@ export interface NapiAdat {
   tunetek: string | null
   jegyzet: string | null
 }
+
+// A backend RiportPublic semaja (GET /api/riport)
+export interface Het {
+  sorszam: number
+  kezdet: string
+  atlag_energia: number | null
+  fazis: FazisKulcs | null
+  bejegyzesek: number
+}
+
+export interface Tunet {
+  nev: string
+  db: number
+}
+
+export interface Riport {
+  tol: string
+  ig: string
+  hetek: Het[]
+  atlag_ciklushossz: number | null
+  ciklusok_szama: number
+  tunetek: Tunet[]
+}
+
+// A backend ciklus-semaja (/api/ciklus)
+export interface Ciklus {
+  id: number
+  kezdo_datum: string
+  zaro_datum: string | null
+  hossz_nap: number | null
+}

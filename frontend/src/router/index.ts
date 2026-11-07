@@ -51,8 +51,12 @@ const router = createRouter(
                     {
                         path : 'riport',
                         name : 'Riport',
-                        component : () => import('@/views/PlaceHolderView.vue'),
-                        meta : {cim : 'riport', leiras : 'itt látod majd a havi áttekintésedet'},
+                        component : () => import('@/views/RiportView.vue'),
+                    },
+                    {
+                        path : 'ciklusok',
+                        name : 'Ciklusok',
+                        component : () => import('@/views/CiklusokView.vue'),
                     },
                     //recept, meg huto majd
                 ],

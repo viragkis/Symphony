@@ -73,7 +73,7 @@ async function keres<T>(method:string, url:string, body?:unknown):Promise<T>
     return adat as T
 }
 
-export const api = { get: <T>(url: string) => keres<T>('GET', url), post: <T>(url: string, body?: unknown) => keres<T>('POST', url, body), patch: <T>(url: string, body?: unknown) => keres<T>('PATCH', url, body), put: <T>(url: string, body?: unknown) => keres<T>('PUT', url, body),}
+export const api = { get: <T>(url: string) => keres<T>('GET', url), post: <T>(url: string, body?: unknown) => keres<T>('POST', url, body), patch: <T>(url: string, body?: unknown) => keres<T>('PATCH', url, body), put: <T>(url: string, body?: unknown) => keres<T>('PUT', url, body), delete: <T>(url: string) => keres<T>('DELETE', url),}
 
 export function felhasznaloiUzenet(hiba:unknown):string 
 {
