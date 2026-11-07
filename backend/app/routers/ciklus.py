@@ -1,5 +1,6 @@
 import itertools
 from datetime import timedelta
+
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session

@@ -3,9 +3,10 @@
 #izomcsoportok terhelese megegyezzen heti bontasban -- a celnel egy heti alkalom
 from sqlalchemy import case, func, select
 
-from app.models import AjanlasVisszajelzes, EdzestervGyakorlat, Gyakorlat, Edzesterv, Felhasznalo, FazisBecsles 
-from app.models.konstansok import ESZKOZOK
-from app.deps import CurrentUser, DbSession
+from app.models import (
+    AjanlasVisszajelzes,
+    EdzestervGyakorlat,
+)
 
 
 def edzes_ajanlas():
