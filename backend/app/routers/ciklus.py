@@ -49,7 +49,7 @@ def ciklusok(felhasznalo: CurrentUser, db: DbSession):
     return db.scalars(select(Ciklus).where(Ciklus.felhasznalo_id == felhasznalo.id).order_by(Ciklus.kezdo_datum.desc())).all()
 
 
-@router.patch("/ciklus/{ciklus_id}", response_model=CiklusPublic)
+@router.patch("/{ciklus_id}", response_model=CiklusPublic)
 def ciklus_modositas(ciklus_id: int, adat: CiklusUpdate, felhasznalo: CurrentUser, db: DbSession):
     ciklus = db.scalar(select(Ciklus).where(Ciklus.id == ciklus_id, Ciklus.felhasznalo_id == felhasznalo.id))
     if ciklus is None:
@@ -74,7 +74,7 @@ def ciklus_modositas(ciklus_id: int, adat: CiklusUpdate, felhasznalo: CurrentUse
     db.refresh(ciklus)
     return ciklus
 
-@router.delete("/ciklus/{ciklus_id}", status_code=204)
+@router.delete("/{ciklus_id}", status_code=204)
 def ciklus_torles(ciklus_id: int, felhasznalo: CurrentUser, db: DbSession):
     ciklus = db.scalar(select(Ciklus).where(Ciklus.id == ciklus_id, Ciklus.felhasznalo_id == felhasznalo.id))
     if ciklus is None:
