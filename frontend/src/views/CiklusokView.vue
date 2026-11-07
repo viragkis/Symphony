@@ -14,13 +14,30 @@ const betoltesHiba = ref(false)
 
 const ujDatum = ref(maiDatum())
 const ujHiba = ref('')
+const ujVerzes = ref('')
+const ujVerzesHiba = ref('')
 const ujKuldes = ref(false)
 
 // egyszerre egy sor lehet szerkesztes vagy torles-megerosites alatt
 const szerkesztettId = ref<number | null>(null)
 const szerkesztettDatum = ref('')
 const szerkesztesHiba = ref('')
+const szerkesztettVerzes = ref('')
+const szerkesztettVerzesHiba = ref('')
 const torlesId = ref<number | null>(null)
+
+function verzesEllenorzes(ertek: string | number): string {
+  const szoveg = String(ertek).trim()
+  if (szoveg === '') return '' // nem kötelező
+  const n = Number(szoveg)
+  if (!Number.isInteger(n) || n < 1 || n > 10) return 'A vérzés 1 és 10 nap közötti lehet'
+  return ''
+}
+
+function verzesErtek(ertek: string | number): number | null {
+  const szoveg = String(ertek).trim()
+  return szoveg === '' ? null : Number(szoveg)
+}
 
 onMounted(async () => {
   try {
@@ -33,7 +50,7 @@ onMounted(async () => {
 
 function hibaUzenet(e: unknown): string {
   if (e instanceof ApiError && e.status === 409) return 'Erre a napra már van rögzített ciklus'
-  if (e instanceof ApiError && e.status === 422) return 'Ellenőrizd a megadott dátumot'
+  if (e instanceof ApiError && e.status === 422) return 'Ellenőrizd a megadott adatokat'
   return 'Nem sikerült menteni, próbáld újra'
 }
 
@@ -45,11 +62,13 @@ function datumEllenorzes(datum: string): string {
 
 async function felvetel() {
   ujHiba.value = datumEllenorzes(ujDatum.value)
-  if (ujHiba.value) return
+  ujVerzesHiba.value = verzesEllenorzes(ujVerzes.value)
+  if (ujHiba.value || ujVerzesHiba.value) return
   ujKuldes.value = true
   try {
-    await ciklusok.letrehozas(ujDatum.value)
+    await ciklusok.letrehozas(ujDatum.value, verzesErtek(ujVerzes.value))
     ujDatum.value = maiDatum()
+    ujVerzes.value = ''
   } catch (e) {
     ujHiba.value = hibaUzenet(e)
   } finally {
@@ -57,19 +76,26 @@ async function felvetel() {
   }
 }
 
-function szerkesztesInditas(id: number, datum: string) {
+function szerkesztesInditas(id: number, datum: string, verzes: number | null) {
   torlesId.value = null
   szerkesztettId.value = id
   szerkesztettDatum.value = datum
+  szerkesztettVerzes.value = verzes === null ? '' : String(verzes)
   szerkesztesHiba.value = ''
+  szerkesztettVerzesHiba.value = ''
 }
 
 async function szerkesztesMentes() {
   if (szerkesztettId.value === null) return
   szerkesztesHiba.value = datumEllenorzes(szerkesztettDatum.value)
-  if (szerkesztesHiba.value) return
+  szerkesztettVerzesHiba.value = verzesEllenorzes(szerkesztettVerzes.value)
+  if (szerkesztesHiba.value || szerkesztettVerzesHiba.value) return
   try {
-    await ciklusok.modositas(szerkesztettId.value, szerkesztettDatum.value)
+    await ciklusok.modositas(
+      szerkesztettId.value,
+      szerkesztettDatum.value,
+      verzesErtek(szerkesztettVerzes.value),
+    )
     szerkesztettId.value = null
   } catch (e) {
     szerkesztesHiba.value = hibaUzenet(e)
@@ -100,6 +126,12 @@ async function torlesVegrehajtas(id: number) {
     <form class="kartya urlap" novalidate @submit.prevent="felvetel">
       <h2>Új ciklus kezdete</h2>
       <TextField v-model="ujDatum" felirat="Első nap" type="date" :hiba="ujHiba" />
+      <TextField
+        v-model="ujVerzes"
+        felirat="Vérzés hossza (nap, nem kötelező)"
+        type="number"
+        :hiba="ujVerzesHiba"
+      />
       <button class="gomb" type="submit" :disabled="ujKuldes">
         {{ ujKuldes ? 'Mentés…' : 'Hozzáadás' }}
       </button>
@@ -116,6 +148,12 @@ async function torlesVegrehajtas(id: number) {
             felirat="Első nap"
             type="date"
             :hiba="szerkesztesHiba"
+          />
+          <TextField
+            v-model="szerkesztettVerzes"
+            felirat="Vérzés hossza (nap)"
+            type="number"
+            :hiba="szerkesztettVerzesHiba"
           />
           <div class="gombsor">
             <button class="gomb" type="button" @click="szerkesztesMentes">Mentés</button>
@@ -134,12 +172,13 @@ async function torlesVegrehajtas(id: number) {
             <div class="ciklus__also">
               <p class="ciklus__jegyzet">
                 {{ c.hossz_nap ? `${c.hossz_nap} napos ciklus` : 'Folyamatban' }}
+                <template v-if="c.verzes_nap"> · {{ c.verzes_nap }} napos vérzés</template>
               </p>
               <div class="ciklus__muveletek">
                 <button
                   class="szoveggomb"
                   type="button"
-                  @click="szerkesztesInditas(c.id, c.kezdo_datum)"
+                  @click="szerkesztesInditas(c.id, c.kezdo_datum, c.verzes_nap)"
                 >
                   Szerkesztés
                 </button>

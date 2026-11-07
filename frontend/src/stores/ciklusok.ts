@@ -15,13 +15,13 @@ export const useCiklusokStore = defineStore('ciklusok', () => {
 
   // a szerver a szomszedos ciklusok hosszat is ujraszamolja, ezert mentes utan
   // az egesz listat ujra lekerdezzuk
-  async function letrehozas(kezdoDatum: string) {
-    await api.post('/api/ciklus', { kezdo_datum: kezdoDatum })
+  async function letrehozas(kezdoDatum: string, verzesNap : number | null) {
+    await api.post('/api/ciklus', { kezdo_datum: kezdoDatum, verzes_nap : verzesNap })
     await betoltes()
   }
 
-  async function modositas(id: number, kezdoDatum: string) {
-    await api.patch(`/api/ciklus/${id}`, { kezdo_datum: kezdoDatum })
+  async function modositas(id: number, kezdoDatum: string, verzesNap : number | null) {
+    await api.patch(`/api/ciklus/${id}`, { kezdo_datum: kezdoDatum, verzes_nap : verzesNap })
     await betoltes()
   }
 

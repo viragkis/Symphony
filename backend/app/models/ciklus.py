@@ -25,6 +25,7 @@ class Ciklus(Base):
     kezdo_datum = Column(Date, nullable=False)
     zaro_datum = Column(Date)
     hossz_nap = Column(Integer)
+    verzes_nap = Column(SmallInteger)
 
 
 class FazisBecsles(Base):

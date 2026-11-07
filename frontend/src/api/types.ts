@@ -83,4 +83,5 @@ export interface Ciklus {
   kezdo_datum: string
   zaro_datum: string | null
   hossz_nap: number | null
+  verzes_nap: number | null
 }

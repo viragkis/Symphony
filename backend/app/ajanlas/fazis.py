@@ -22,6 +22,19 @@ class FazisEredmeny:
     napok_a_kovetkezoig: int
     szakaszok : list[Szakasz]
 
+ALAPERTELMEZETT_VERZES = 5
+
+
+def verzes_hossz_becsles(korabbiak: list[Ciklus], kezdes: date) -> int:
+    #A mostani ciklus saját értéke, különben a korábbiak átlaga, különben 5.
+    for ciklus in korabbiak:
+        if ciklus.kezdo_datum == kezdes and ciklus.verzes_nap:
+            return ciklus.verzes_nap
+    korabbi = [c.verzes_nap for c in korabbiak if c.kezdo_datum != kezdes and c.verzes_nap]
+    if korabbi:
+        return round(sum(korabbi) / len(korabbi))
+    return ALAPERTELMEZETT_VERZES
+
 def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEredmeny:
     atlag_hossz_lista: list[int] = []
     for eddig in korabbiak:
@@ -37,11 +50,13 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEr
         
     #kutatasok szerint a kovetkezo menzesz kezdete elotti 16-14-edik napig tart az ovulacio
     becsult_ovulacio = round(atlagos_hossz) - 16
+    # a vérzés nem érhet az ovuláció kezdetéig, különben eltűnne a follikuláris szakasz
+    verzes_hossz = min(verzes_hossz_becsles(korabbiak, kezdes), max(becsult_ovulacio - 2, 1))
 
     #kiszamoljuk melyik nap vagyunk
     ciklus_nap = (nap - kezdes).days + 1
 
-    fazis = fazis_napra(ciklus_nap, atlagos_hossz, becsult_ovulacio)
+    fazis = fazis_napra(ciklus_nap, atlagos_hossz, becsult_ovulacio, verzes_hossz)
 
     #kovetkezo fazis -> tudni kell hány nap van még hátra a ciklusból - abra frontenden
     if fazis == FAZISOK[3]:
@@ -50,9 +65,9 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEr
         napok = max(0, round(atlagos_hossz) + 1 - ciklus_nap)
     else:
         elore = ciklus_nap + 1
-        while fazis_napra(elore, atlagos_hossz, becsult_ovulacio) == fazis:
+        while fazis_napra(elore, atlagos_hossz, becsult_ovulacio, verzes_hossz) == fazis:
             elore += 1
-        kovetkezo = fazis_napra(elore, atlagos_hossz, becsult_ovulacio)
+        kovetkezo = fazis_napra(elore, atlagos_hossz, becsult_ovulacio, verzes_hossz)
         napok = elore - ciklus_nap
 
     return FazisEredmeny(
@@ -61,14 +76,14 @@ def fazis_becsles(korabbiak : list[Ciklus], kezdes : date, nap : date)-> FazisEr
     ciklus_hossz=round(atlagos_hossz),
     kovetkezo_fazis=kovetkezo,
     napok_a_kovetkezoig=napok,
-    szakaszok=fazis_szakaszok(atlagos_hossz, becsult_ovulacio))
+    szakaszok=fazis_szakaszok(atlagos_hossz, becsult_ovulacio, verzes_hossz))
 
-def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int) -> str:
+def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int, verzes_hossz : int) -> str:
     if ciklus_nap <= 0:
         raise ValueError("kezdes elotti idopont")
-    elif ciklus_nap in range(1, 7):
+    elif ciklus_nap in range(1, verzes_hossz + 1 ):
         fazis = FAZISOK[0] #menstruacios
-    elif ciklus_nap in range(7, becsult_ovulacio):
+    elif ciklus_nap in range(verzes_hossz + 1, becsult_ovulacio):
         fazis = FAZISOK[1] #follikularis
     elif ciklus_nap in range(becsult_ovulacio, becsult_ovulacio+3):
         fazis = FAZISOK[2] #ovulacio
@@ -79,12 +94,12 @@ def fazis_napra(ciklus_nap: int, atlagos_hossz: float, becsult_ovulacio: int) ->
 
     return fazis
 
-def fazis_szakaszok(atlagos_hossz: float, becsult_ovulacio: int) -> list[Szakasz]:
+def fazis_szakaszok(atlagos_hossz: float, becsult_ovulacio: int, verzes_hossz : int) -> list[Szakasz]:
     """A teljes ciklus fázisokra bontva: napról napra végigmegy, és az egymás
     utáni azonos fázisú napokat egy szakaszba fűzi."""
     szakaszok: list[Szakasz] = []
     for nap in range(1, round(atlagos_hossz) + 1):
-        fazis = fazis_napra(nap, atlagos_hossz, becsult_ovulacio)
+        fazis = fazis_napra(nap, atlagos_hossz, becsult_ovulacio, verzes_hossz)
         if szakaszok and szakaszok[-1].fazis == fazis:
             szakaszok[-1].hossz += 1
         else:
