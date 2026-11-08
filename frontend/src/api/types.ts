@@ -85,3 +85,8 @@ export interface Ciklus {
   hossz_nap: number | null
   verzes_nap: number | null
 }
+
+export interface Cel {
+  id: number
+  nev: string
+}

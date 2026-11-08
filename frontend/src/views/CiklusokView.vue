@@ -157,7 +157,7 @@ async function torlesVegrehajtas(id: number) {
           />
           <div class="gombsor">
             <button class="gomb" type="button" @click="szerkesztesMentes">Mentés</button>
-            <button class="gomb gomb--csendes" type="button" @click="szerkesztettId = null">
+            <button class="gomb gomb--silent" type="button" @click="szerkesztettId = null">
               Mégse
             </button>
           </div>
@@ -199,7 +199,7 @@ async function torlesVegrehajtas(id: number) {
               <button class="gomb gomb--veszely" type="button" @click="torlesVegrehajtas(c.id)">
                 Törlés
               </button>
-              <button class="gomb gomb--csendes" type="button" @click="torlesId = null">
+              <button class="gomb gomb--silent" type="button" @click="torlesId = null">
                 Mégse
               </button>
             </div>

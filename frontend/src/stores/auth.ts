@@ -42,6 +42,12 @@ export const useAuthStore = defineStore('auth', () => {
         await bejelentkezes(adat.email, adat.jelszo)
     }
 
+    // az eszkozok vesszovel elvalasztott szovegkent tarolodnak; ures = csak sajat testsuly
+    async function eszkozokMentese(eszkozok: string | null)
+    {
+        user.value = await api.patch<Felhasznalo>('/api/auth/me', { eszkozok })
+    }
+
     async function kijelentkezes()
     {
         await api.post('/api/auth/logout')

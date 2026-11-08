@@ -58,6 +58,11 @@ const router = createRouter(
                         name : 'Ciklusok',
                         component : () => import('@/views/CiklusokView.vue'),
                     },
+                    {
+                        path : 'profil',
+                        name : 'Profil',
+                        component : () => import('@/views/ProfilView.vue'),
+                    },
                     //recept, meg huto majd
                 ],
             },

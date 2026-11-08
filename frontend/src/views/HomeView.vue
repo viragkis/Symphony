@@ -49,8 +49,9 @@ async function kilepes() {
           {{ monogram }}
         </button>
         <div v-if="menuNyitva" class="fiok__menu kartya">
+          <RouterLink class="fiok__link" to="/profil">Profil</RouterLink>
           <RouterLink class="fiok__link" to="/ciklusok">Ciklusaim</RouterLink>
-          <button class="gomb gomb--csendes" type="button" @click="kilepes">Kijelentkezés</button>
+          <button class="gomb gomb--silent" type="button" @click="kilepes">Kijelentkezés</button>
         </div>
       </div>
     </header>
@@ -71,7 +72,7 @@ async function kilepes() {
 
     <div v-else-if="fazis.allapot === 'hiba'" class="kartya">
       <p>{{ fazis.uzenet }}</p>
-      <button class="gomb gomb--csendes" type="button" @click="fazis.betoltes()">
+      <button class="gomb gomb--silent" type="button" @click="fazis.betoltes()">
         Újrapróbálom
       </button>
     </div>

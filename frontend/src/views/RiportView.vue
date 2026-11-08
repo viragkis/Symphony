@@ -37,7 +37,7 @@ onMounted(() => riport.betoltes())
 
         <div v-else-if="riport.allapot === 'hiba'" class="kartya">
             <p>A riport most nem tölthető be.</p>
-            <button class="gomb gomb--csendes" type="button" @click="riport.betoltes()">
+            <button class="gomb gomb--silent" type="button" @click="riport.betoltes()">
             Újrapróbálom
             </button>
         </div>
