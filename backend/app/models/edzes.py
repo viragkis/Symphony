@@ -3,11 +3,11 @@ from sqlalchemy import (
     CheckConstraint,
     Column,
     Date,
-    false,
     ForeignKey,
     Integer,
     String,
     Text,
+    false,
     func,
 )
 

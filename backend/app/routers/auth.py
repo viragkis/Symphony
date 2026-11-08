@@ -3,10 +3,9 @@ from sqlalchemy import delete, insert, select
 from sqlalchemy.exc import IntegrityError
 
 from app.deps import CurrentUser, DbSession
-from app.models import Felhasznalo
+from app.models import Cel, Felhasznalo, felhasznalo_cel
 from app.security import hash_pwd, verify_pwd
 from app.shema.auth import LoginRequest
-from app.models import Cel, Felhasznalo, felhasznalo_cel
 from app.shema.felhasznalo import (
     CelPublic,
     CelValasztas,

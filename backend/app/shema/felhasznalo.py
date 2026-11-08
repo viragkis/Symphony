@@ -7,7 +7,6 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from app.models.konstansok import ESZKOZOK
 
 
-
 def _szuletesi_datum(ertek: date | None) -> date | None:
     #a szuletesi datum nem lehet jovobeli datum
     if ertek is not None and ertek > date.today():
