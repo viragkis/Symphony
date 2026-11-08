@@ -26,6 +26,7 @@ class Felhasznalo(Base):
     testsuly = Column(Numeric(5, 2))  # kg
     magassag = Column(Numeric(5, 2))  # cm
     allergiak = Column(String(200))  # vesszovel elvalasztott lista
+    eszkozok = Column(String(200))
     regisztracio_datum = Column(
         Date, nullable=False, server_default=func.current_date()
     )

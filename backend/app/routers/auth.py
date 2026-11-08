@@ -6,7 +6,7 @@ from app.deps import CurrentUser, DbSession
 from app.models import Felhasznalo
 from app.security import hash_pwd, verify_pwd
 from app.shema.auth import LoginRequest
-from app.shema.felhasznalo import FelhasznaloCreate, FelhasznaloPublic
+from app.shema.felhasznalo import FelhasznaloCreate, FelhasznaloPublic, FelhasznaloUpdate
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -45,4 +45,15 @@ def logout(request:Request):
 
 @router.get("/me", response_model=FelhasznaloPublic)
 def me(felhasznalo : CurrentUser):
+    return felhasznalo
+
+@router.patch("/me", response_model=FelhasznaloPublic)
+def me_modositas(adat: FelhasznaloUpdate, felhasznalo: CurrentUser, db: DbSession):
+    valtozasok = adat.model_dump(exclude_unset=True)
+    if "nev" in valtozasok and valtozasok["nev"] is None:
+        raise HTTPException(422, "A nev nem lehet ures")   # NOT NULL oszlop
+    for mezo, ertek in valtozasok.items():
+        setattr(felhasznalo, mezo, ertek)
+    db.commit()
+    db.refresh(felhasznalo)
     return felhasznalo
