@@ -1,3 +1,4 @@
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.konstansok import INTENZITASOK, TARGETEK
@@ -26,3 +27,29 @@ class GyakorlatPublic(BaseModel):
         if ertek not in TARGETEK:
             raise ValueError("Nem valid target ertek")
         return ertek
+
+class EdzestervGyakorlatPublic(BaseModel):
+    sorrend : int
+    gyakorlat_id : int
+    nev : str
+    leiras : str | None
+    eszkoz : str | None
+    intenzitas : str
+    target : str
+    sorozatok : int | None
+    ismetlesek : int | None
+    pihenoido_mp : int | None
+    elvegzett : bool
+
+
+class EdzestervPublic(BaseModel):
+    id : int
+    letrehozas_datum : date
+    fazis : str | None
+    cel : str | None          # a cel neve (pl. 'fogyas'), ha a felhasznalo valasztott
+    elvegzett : bool          # akkor igaz, ha a terv minden gyakorlata elvegzett
+    gyakorlatok : list[EdzestervGyakorlatPublic]
+
+
+class EdzestervGyakorlatUpdate(BaseModel):
+    elvegzett : bool

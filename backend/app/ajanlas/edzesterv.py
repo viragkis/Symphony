@@ -143,14 +143,7 @@ def edzes_ajanlas(osszes: list[Gyakorlat], terheles: dict[str, int], kedveltseg:
     elemek = []
     for target in targetek:
         for gyakorlat in gyakorlatok_valasztasa(csoportok[target], kedveltseg, GYAKORLAT_TARGETENKENT, rng):
-            elemek.append(
-                TervElem(
-                    gyakorlat_id=gyakorlat.id,
-                    sorozat=parameterek["sorozat"],
-                    ismetles=parameterek["ismetles"],
-                    pihenoido_mp=parameterek["pihenoido_mp"],
-                )
-            )
+            elemek.append(TervElem(gyakorlat_id=gyakorlat.id, sorozat=parameterek["sorozat"], ismetles=parameterek["ismetles"],pihenoido_mp=parameterek["pihenoido_mp"],))
     return elemek
 
 
@@ -171,7 +164,7 @@ def heti_terheles(db: Session, felhasznalo_id: int, ettol: date) -> dict[str, in
         .select_from(EdzestervGyakorlat)
         .join(Edzesterv, Edzesterv.id == EdzestervGyakorlat.edzesterv_id)
         .join(Gyakorlat, Gyakorlat.id == EdzestervGyakorlat.gyakorlat_id)
-        .where(Edzesterv.felhasznalo_id == felhasznalo_id, Edzesterv.letrehozas_datum >= ettol)
+        .where(Edzesterv.felhasznalo_id == felhasznalo_id, Edzesterv.letrehozas_datum >= ettol,EdzestervGyakorlat.elvegzett.is_(True),)
         .group_by(Gyakorlat.target)
     ).all()
     return {target: int(darab) for target, darab in sorok}
@@ -203,7 +196,7 @@ def edzesterv_generalas(db: Session, felhasznalo, fazis: str, ma: date | None = 
     if not elemek:
         raise ValueError("Nincs megfelelo gyakorlat az eszkozeidhez es a fazishoz")
 
-    terv = Edzesterv(felhasznalo_id=felhasznalo.id, fazis=fazis, cel_id=cel.id if cel else None)
+    terv = Edzesterv(felhasznalo_id=felhasznalo.id, letrehozas_datum = ma, fazis=fazis, cel_id=cel.id if cel else None)
     db.add(terv)
     db.flush()  # igy mar van terv.id
     for sorrend, elem in enumerate(elemek, start=1):

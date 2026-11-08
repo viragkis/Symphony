@@ -1,7 +1,9 @@
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Column,
     Date,
+    false,
     ForeignKey,
     Integer,
     String,
@@ -46,3 +48,4 @@ class EdzestervGyakorlat(Base):
     sorozatok = Column(Integer)
     ismetlesek = Column(Integer)
     pihenoido_mp = Column(Integer)
+    elvegzett = Column(Boolean, nullable=False, server_default=false())
