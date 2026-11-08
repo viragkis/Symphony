@@ -1,12 +1,19 @@
 from fastapi import APIRouter, HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import delete, insert, select
 from sqlalchemy.exc import IntegrityError
 
 from app.deps import CurrentUser, DbSession
 from app.models import Felhasznalo
 from app.security import hash_pwd, verify_pwd
 from app.shema.auth import LoginRequest
-from app.shema.felhasznalo import FelhasznaloCreate, FelhasznaloPublic, FelhasznaloUpdate
+from app.models import Cel, Felhasznalo, felhasznalo_cel
+from app.shema.felhasznalo import (
+    CelPublic,
+    CelValasztas,
+    FelhasznaloCreate,
+    FelhasznaloPublic,
+    FelhasznaloUpdate,
+)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -57,3 +64,30 @@ def me_modositas(adat: FelhasznaloUpdate, felhasznalo: CurrentUser, db: DbSessio
     db.commit()
     db.refresh(felhasznalo)
     return felhasznalo
+
+@router.get("/me/celok", response_model=list[CelPublic])
+def me_celok(felhasznalo: CurrentUser, db: DbSession):
+    return db.scalars(
+        select(Cel)
+        .join(felhasznalo_cel, felhasznalo_cel.c.cel_id == Cel.id)
+        .where(felhasznalo_cel.c.felhasznalo_id == felhasznalo.id)
+        .order_by(Cel.nev)
+    ).all()
+
+#a felhasznalo_cel kapcsolotabla -- delete() és insert() kell hozza
+@router.put("/me/celok", response_model=list[CelPublic])
+def me_celok_modositas(adat: CelValasztas, felhasznalo: CurrentUser, db: DbSession):
+    idk = set(adat.cel_idk)
+    celok = db.scalars(select(Cel).where(Cel.id.in_(idk))).all()
+    if len(celok) != len(idk):
+        raise HTTPException(422, "Ismeretlen cel")
+
+    # a teljes listat lecsereljuk: eloszor torlunk, aztan beszurunk
+    db.execute(delete(felhasznalo_cel).where(felhasznalo_cel.c.felhasznalo_id == felhasznalo.id))
+    if idk:
+        db.execute(
+            insert(felhasznalo_cel),
+            [{"felhasznalo_id": felhasznalo.id, "cel_id": cel_id} for cel_id in idk],
+        )
+    db.commit()
+    return sorted(celok, key=lambda c: c.nev)

@@ -87,3 +87,7 @@ class CelPublic(BaseModel):
     
     id: int
     nev: str
+
+class CelValasztas(BaseModel):
+    #a felhasznalo celjai (cel azonositok); max 3, ures lista = nincs cel
+    cel_idk : list[int] = Field(max_length=3)
