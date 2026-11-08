@@ -9,18 +9,38 @@ import { useAuthStore } from '@/stores/auth'
 import { useFazisStore } from '@/stores/fazis'
 import { useNaploStore } from '@/stores/naplo'
 import { FAZIS_INFO, FAZIS_SORREND } from '@/utils/fazisok'
+import { useEdzestervStore } from '@/stores/edzesterv'
+import { FAZIS_MOZGAS } from '@/utils/edzes'
 
 const auth = useAuthStore()
 const fazis = useFazisStore()
 const naplo = useNaploStore()
 const router = useRouter()
+const edzes = useEdzestervStore()
 
 const menuNyitva = ref(false)
 const monogram = computed(() => (auth.user?.nev ?? '?').trim().charAt(0).toUpperCase())
 const info = computed(() => (fazis.adat ? FAZIS_INFO[fazis.adat.fazis] : null))
 
+const edzesKartya = computed(() => {
+  const terv = edzes.adat
+  if (edzes.allapot === 'kesz' && terv) {
+    const osszes = terv.gyakorlatok.length
+    let alcim = 'Mai edzésed'
+    if (edzes.kesz) alcim = 'Kész — szép munka!'
+    else if (edzes.elvegzettDarab > 0) alcim = `${edzes.elvegzettDarab} / ${osszes} kész`
+    else if (terv.fazis) alcim = `${FAZIS_MOZGAS[terv.fazis].intenzitas} intenzitás`
+    return { cim: `${osszes} gyakorlat`, alcim }
+  }
+  if (edzes.allapot === 'toltes') return { cim: 'Mai edzés', alcim: 'Betöltés…' }
+  if (edzes.allapot === 'nincs_gyakorlat') return { cim: 'Mai edzés', alcim: 'Nincs illő gyakorlat' }
+  if (edzes.allapot === 'hiba') return { cim: 'Mai edzés', alcim: 'Most nem érhető el' }
+  return { cim: 'Mai edzés', alcim: 'Megnyitás' }
+})
+
 onMounted(() => {
   fazis.betoltes()
+  edzes.betoltes()
   // ha a napi bejegyzes nem toltheto be, az urlap ures marad; ez nem blokkolja az oldalt
   naplo.betoltes().catch(() => {})
 })
@@ -92,6 +112,25 @@ async function kilepes() {
           </li>
         </ul>
         <RouterLink class="ciklus-link" to="/ciklusok">Megjött a menstruációm</RouterLink>
+      </div>
+
+      <div class="kartyak">
+        <RouterLink to="/mozgas" class="kartya mini">
+          <span class="mini__ikon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path
+                d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="mini__cim">{{ edzesKartya.cim }}</span>
+          <span class="mini__alcim">{{ edzesKartya.alcim }}</span>
+        </RouterLink>
       </div>
 
       <article class="kartya tipp">
@@ -227,6 +266,37 @@ async function kilepes() {
   width: 10px;
   height: 10px;
   border-radius: 50%;
+}
+.kartyak {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.mini {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  color: inherit;
+}
+.mini:hover {
+  text-decoration: none;
+}
+.mini__ikon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--c-blush);
+  color: var(--c-primary);
+}
+.mini__cim {
+  font-weight: 700;
+}
+.mini__alcim {
+  color: var(--c-muted);
+  font-size: 14px;
 }
 .tipp {
   display: flex;
