@@ -54,5 +54,5 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = null
     }
 
-    return { user, betoltve, betoltes, bejelentkezes, regisztracio, kijelentkezes }
+    return { user, betoltve, betoltes, bejelentkezes, regisztracio, kijelentkezes, eszkozokMentese }
 })

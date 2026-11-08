@@ -80,7 +80,7 @@ router.beforeEach(async (to) =>
 
         if(to.meta.vendeg)
         {
-            return auth.user ? {name : 'kezdolap'} : true
+            return auth.user ? {name : '/kezdolap'} : true
         }
 
         if(!auth.user)

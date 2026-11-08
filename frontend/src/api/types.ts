@@ -8,6 +8,7 @@ export interface Felhasznalo {
   testsuly: string | null
   magassag: string | null
   allergiak: string | null
+  eszkozok: string | null
   regisztracio_datum: string
 }
 
