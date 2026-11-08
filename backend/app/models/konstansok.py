@@ -22,7 +22,7 @@ VISSZAJELZES_TIPUSOK = ("recept", "edzesterv")
 
 ERTEKELESEK = ("tetszik", "nem_tetszik")
 
-ESZKOZOK = ("kezisulyzo", "edzoterem", "gumi_szalag", "yoga_tegla", "ugralo_kotel")
+ESZKOZOK = ("kezisulyzo", "edzoterem", "gumi_szalag", "yoga_tegla", "ugrokotel")
 
 CELOK = ("fogyas", "tomegnoveles", "altalanos")
 

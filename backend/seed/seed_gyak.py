@@ -17,11 +17,15 @@ from app.models import Gyakorlat
 from app.models.konstansok import ESZKOZOK, INTENZITASOK, TARGETEK
 
 # eleg ezt modositani, ha ujabb adatok jonnek
-path_for_csv = pathlib.Path(__file__).parent / "gyak1.csv"
+path_for_csv = pathlib.Path(__file__).parent / "gyak_upd.csv"
 
 MEZOK = ("nev", "leiras", "eszkoz", "intenzitas", "target")
 NEV_MAX_HOSSZ = 100  # a gyakorlat.nev VARCHAR(100)
 
+def fejlec_kulcs(szoveg):
+    """Fejléc egységesítése: 'Leírás ' -> 'leiras' (ékezet nélkül, kisbetűvel)."""
+    lebontott = unicodedata.normalize("NFD", szoveg)
+    return "".join(c for c in lebontott if not unicodedata.combining(c)).strip().lower()
 
 def normalize_text(text):
     """Segédfüggvény szövegek tisztítására és ékezetbarát normalizálására (NFC)."""
@@ -41,7 +45,11 @@ def beolvas():
     # utf-8-sig: az Excel BOM-mal mentett UTF-8 fájlját is jól olvassa
     with open(path_for_csv, newline="", encoding="utf-8-sig") as f:
         # első sor fejléc, többiből szótárat ad
-        reader = csv.DictReader(f, delimiter=";")
+        reader = csv.DictReader(f, delimiter=",")
+        # a fejléc 'Név', 'Leírás' stb.: egységesítjük a kulcsokat (ékezet nélkül, kisbetűvel)
+        reader.fieldnames = [fejlec_kulcs(n) for n in (reader.fieldnames or [])]
+
+        hianyzo = [m for m in MEZOK if m not in (reader.fieldnames or [])]
 
         hianyzo = [m for m in MEZOK if m not in (reader.fieldnames or [])]
         if hianyzo:

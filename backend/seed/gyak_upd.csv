@@ -1,0 +1,53 @@
+Név,Leírás,Eszköz,Intenzitás,Target
+Kar leengedés fej mögé,"Hanyatfekvésben karok mellső középtartásban, karhajlítás fej mögé, majd karnyújtás",kezisulyzo,kozepes,karok
+Kar - láb emelés,Fekvőtámaszban ellentétes kar- láb emelés,,kozepes,has
+Fekvőtámasz tartás,Fekvőtámasz tartás,,alacsony,vall
+Hátsó fekvőtámasz tartás,Hátsó fekvőtámasz tartás,,alacsony,karok
+Oldal plankben csípő emelés,Csípő emelés-leengedés oldal plank helyzetben,,kozepes,vall
+Oldal plank tartás,Oldal plank tartás,,kozepes,vall
+Csípő emelés,hanyattfekvésben talptámasszal csípőemelés felfelé,,alacsony,farizom
+Csípőemelés egy lábbal,"hanyattfekvésben talptámasszal csípőemelés felfelé, egyik láb nyújtva a levegőben",,magas,farizom
+"Csípő emelés, lábujjhegyen","hanyattfekvésben  csípőemelés felfelé, lábujjhegyen",,kozepes,farizom
+Szupermen,"hasonfekvés, kar magastartásban nyújtva, láb és kar emelés (csak a csípő van a földön)",,alacsony,has
+Bölcső tartás,"Hanyattfekvés, felsőtest és láb emelés (csak a fenék van talajon)",,magas,has
+Hasprés,"Hanyattfekvés, talptámasz, mellső középtartás. Lapocka elemelés a földről.",kezisulyzo,kozepes,has
+Hasprés emelt lábakkal,"Hanyattfekvés lábak nyújtva emelt helyzetben, törzsemelés boka érintéssel",,kozepes,has
+Bokaérintés,"hanyattfekvés talptámasz, törzs elemeléssel bokák érintése felváltva",,alacsony,has
+Bicikli,"Hanyattfekvés, tarkóra tartás, törzs és lábemeléssel könyökkel ellentétes térd érintés",,magas,has
+Zsugor lebegő ülés,"Hanyattfekvésben zsugor lebegő ülés, csak a fenék van a talajon",kezisulyzo,kozepes,has
+Lábemelés,"Hanyattfekvésben lábemelés előre, lábujjal talajérintés fej fölött és lábleengedés",,alacsony,has
+Krallozás,"hasonfekvés, kar magastartásban nyújtva, láb és kar emelt helyzetben, ellentétes kar-láb emelés",,alacsony,hat
+Törzs emelés,"Törzs emelés, tarkóra tartással, lapocka zárással",,alacsony,hat
+Pillangózás,"Hason fekvés magastartás, karkörzés hátra-előre, homlok végig a talajon",,kozepes,hat
+Törzsemelésben hajlás oldalra,"Törzs emelés, tarkóra tartással, törzsfordítás oldalra",,kozepes,hat
+Szűk guggolás,guggolás csípőszéles terpeszben,kezisulyzo,alacsony,farizom
+Széles guggolás,guggolás széles terpeszállásban,kezisulyzo,alacsony,combhajlito
+Guggolás kirúgással,"guggolás vállszéles terpeszállásban, kirúgás előre jobb-bal lábbal",kezisulyzo,kozepes,combhajlito
+Guggolásban járás,"vállszéles terpeszben guggolás megtartása, lépegetés oldalra",kezisulyzo,magas,combhajlito
+Burpee,"guggoló állásból ugrás fekvőtámaszba, hasonfekvés,  ugrás guggoló állásba felugrás magasra",,magas,egesz_test
+Kitörés előre-hátra,Zárt állásból kitörést előre-hátra jobb-bal lábbal,kezisulyzo,kozepes,combhajlito
+Kitörés oldalra,"Terpeszállásban jobb-bal láb hajlítás, egyenes törzzsel",kezisulyzo,kozepes,farizom
+Kitörésben szökdelés,"felugrás, levegőben lábtartás cserével",,magas,farizom
+Lábujj állás,"yoga téglán lábujj állásból sarokleengedés, majd emelkedés lábujj állásba",yoga_tegla,alacsony,vadli
+Lábujj állás jobb-bal,"yoga téglán lábujj állásból sarokleengedés, majd emelkedés lábujj állásba jobb-bal láb",yoga_tegla,kozepes,vadli
+Szalag emelés mellső középtartásba,"Szalag fogása mélytartásban, tenyerek előre néznek. Kar emelés emelés mellső középtartásba, leengedés",gumi_szalag,kozepes,mell
+Szalag emelés magastartásba,"Szalag fogása mélytartásban, tenyerek előre néznek. Kar emelés magastartásba, leengedés",gumi_szalag,kozepes,mell
+Szalag emelés oldalsó középtartásba,"Szalag fogása mélytartásban, tenyerek befelé néznek. Kar emelés oldalsó középtartásba, leengedés",gumi_szalag,kozepes,mell
+Lebegtetés szalaggal,"Kar oldalsó középtartásban, kar kis mértékű föl le mozgatása",gumi_szalag,magas,vall
+Nyújtott karú lehúzás gumi szalaggal,"Kar magastartásban, gumi szalag nyújtása fej mögé, oldalsó középtartásba",gumi_szalag,magas,vall
+Lapockaközelítés gumiszalaggal,"Kar mellső középtartásban, karvezetéssel oldalsó középtartásba lapockaközelítés",gumi_szalag,magas,vall
+"Oldalplank, kéztámasszal","Oldalplank, nyújtott karúkéztámasszal",,kozepes,has
+Csípő rotáció,"Hanyatfekvés, oldalsó középtartás, térdek 90 fokban hajlítva, emelt helyzetben. Térddöntés oldalra.",,magas,has
+Térdhajlítás plankben,"Alkartámasz, térdhajlítás saroklendítéssel hátra.",,magas,has
+Ellentétes kar-láb emelés,Fekvőtámaszban ellentétes nyújtott kar-láb emelés vízszintig.,,magas,has
+Fekvőtámasz lábemeléssel,"Fekvőtámasz, láb emelt helyzetben",,magas,vall
+Fekvőtámasz felsőtest emelt helyzetben,"Fekvőtámasz,  felsőtest emelt helyzetben",,alacsony,vall
+Fekvőtámasz leengedés,"Fekvőtámasz, lassú törzsleengedés hasonfekvésbe",,alacsony,vall
+Lábemelés hanyatfekvésben,"hanyattfekvés, fej emelt helyzetben, térdhajlítással lábemelés, visszanyújtás",,kozepes,has
+Lebegő ülés nyújtott lábbal,"Hanyattfekvésben  lebegő ülés nyújtott lábbal, csak a fenék van a talajon",,magas,has
+Duppla átugrás,Minden másodikra átugrás a kötélen,ugrokotel,alacsony,vadli
+Egyesével átugrás,Mindegyik kötéláthajtásra átugrás a kötélen,ugrokotel,kozepes,vadli
+Váltott lábú szökdelés,Minden áthajtásra váltott lábú átugrás,ugrokotel,kozepes,vadli
+Egy lábas szökdelés jobb-bal,Egy lábbal átugrás a kötélen minden másodikra,ugrokotel,magas,vadli
+Duppla átugrás hátra,Minden másodikra átugrás a kötélen hátrafelé,ugrokotel,magas,vadli
+Egyesével átugrás hátra,Mindegyik kötéláthajtásra átugrás a kötélen hátrafelé,ugrokotel,magas,vadli
