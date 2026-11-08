@@ -91,3 +91,26 @@ export interface Cel {
   id: number
   nev: string
 }
+
+export interface EdzestervGyakorlat {
+  sorrend: number
+  gyakorlat_id: number
+  nev: string
+  leiras: string | null
+  eszkoz: string | null
+  intenzitas: string
+  target: string
+  sorozatok: number | null
+  ismetlesek: number | null
+  pihenoido_mp: number | null
+  elvegzett: boolean
+}
+
+export interface Edzesterv {
+  id: number
+  letrehozas_datum: string
+  fazis: FazisKulcs | null
+  cel: string | null
+  elvegzett: boolean // akkor igaz, ha minden gyakorlat elvegzett
+  gyakorlatok: EdzestervGyakorlat[]
+}

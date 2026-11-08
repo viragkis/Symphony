@@ -45,8 +45,7 @@ const router = createRouter(
                     {
                         path : 'mozgas',
                         name : 'Mozgás',
-                        component : () => import('@/views/PlaceHolderView.vue'),
-                        meta : {cim : 'mozgas', leiras : 'itt jelenik meg a mai mozgásterved'},
+                        component : () => import('@/views/MozgasView.vue'),
                     },
                     {
                         path : 'riport',
