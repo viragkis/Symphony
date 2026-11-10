@@ -59,6 +59,7 @@ def terv_valasz(db: Session, terv: Edzesterv) -> EdzestervPublic:
                 ismetlesek=eg.ismetlesek,
                 pihenoido_mp=eg.pihenoido_mp,
                 elvegzett=eg.elvegzett,
+                ertekeles =eg.ertekeles,
             )
             for eg, g in sorok
         ],
@@ -100,6 +101,10 @@ def gyakorlat_jeloles(terv_id: int, sorrend: int, adat: EdzestervGyakorlatUpdate
     sor = db.get(EdzestervGyakorlat, (terv_id, sorrend)) if terv is not None else None
     if sor is None:
         raise HTTPException(404, "Nincs ilyen gyakorlat az edzesben")
-    sor.elvegzett = adat.elvegzett
+    valtozasok = adat.model_dump(exclude_unset=True)
+    if not valtozasok or valtozasok.get("elvegzett", True) is None:
+        raise HTTPException(422, "Nincs modositando mezo")   # az elvegzett NOT NULL
+    for mezo, ertek in valtozasok.items():
+        setattr(sor, mezo, ertek)
     db.commit()
     return terv_valasz(db, terv)

@@ -9,7 +9,7 @@ import random
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import case, delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -65,17 +65,21 @@ def suly(pont: int) -> float:
 
 
 def kedveltseg(db, felhasznalo_id: int) -> dict[int, int]:
-    #gyakorlat_id -> (tetszik - nem_tetszik) pont a felhasznalo visszajelzeseibol.
+    #gyakorlat_id -> (tetszik - nem_tetszik) pont a felhasznalo gyakorlatonkenti visszajelzeseibol
     pont = case(
-        (AjanlasVisszajelzes.ertekeles == "tetszik", 1),
-        (AjanlasVisszajelzes.ertekeles == "nem_tetszik", -1),
+        (EdzestervGyakorlat.ertekeles == "tetszik", 1),
+        (EdzestervGyakorlat.ertekeles == "nem_tetszik", -1),
         else_=0,
     )
-    sorok = db.execute(select(EdzestervGyakorlat.gyakorlat_id, func.sum(pont)).join(AjanlasVisszajelzes, AjanlasVisszajelzes.elem_id == EdzestervGyakorlat.edzesterv_id,).where(AjanlasVisszajelzes.felhasznalo_id == felhasznalo_id, AjanlasVisszajelzes.tipus == "edzesterv",).group_by(EdzestervGyakorlat.gyakorlat_id)).all()
+    sorok = db.execute(
+        select(EdzestervGyakorlat.gyakorlat_id, func.sum(pont))
+        .join(Edzesterv, Edzesterv.id == EdzestervGyakorlat.edzesterv_id)
+        .where(Edzesterv.felhasznalo_id == felhasznalo_id)
+        .group_by(EdzestervGyakorlat.gyakorlat_id)
+    ).all()
     return {gyakorlat_id: int(osszeg) for gyakorlat_id, osszeg in sorok}
 
-
-# ---------- tiszta logika: nincs adatbazis, listakkal tesztelheto ----------
+# tiszta logika: nincs adatbazis, listakkal tesztelheto 
 
 def eszkozok_listaja(szoveg: str | None) -> list[str]:
     #'kezisulyzo,edzoterem' -> ['kezisulyzo', 'edzoterem']
@@ -147,7 +151,7 @@ def edzes_ajanlas(osszes: list[Gyakorlat], terheles: dict[str, int], kedveltseg:
     return elemek
 
 
-# ---------- adatbazis-hozzaferes ----------
+#adatbazis-hozzaferes 
 
 def gyakorlatok(db: Session, eszkozok: list[str]) -> list[Gyakorlat]:
     #a felhasznalo eszkozeivel vegezheto gyakorlatok (az eszkoz nelkuliek = sajat testsuly mindig jok)
@@ -213,3 +217,25 @@ def edzesterv_generalas(db: Session, felhasznalo, fazis: str, ma: date | None = 
     db.commit()
     db.refresh(terv)
     return terv
+
+def erintetlen_mai_terv_torlese(db: Session, felhasznalo_id: int, ma: date | None = None) -> None:
+    #profilvaltozas utan a mai (vagy annal ujabb), meg ERINTETLEN tervet eldobjuk, igy a
+    #kovetkezo GET /api/edzesterv/mai az uj eszkozokkel / celral ujat general.
+    #erintetlen = nincs kipipalt gyakorlata es nincs ertekelese. Nem commitol: a hivo teszi.
+    ma = ma or date.today()
+    ures_tervek = (
+        select(Edzesterv.id)
+        .where(Edzesterv.felhasznalo_id == felhasznalo_id, Edzesterv.letrehozas_datum >= ma)
+        .where(
+            ~select(EdzestervGyakorlat.edzesterv_id)
+            .where(
+                EdzestervGyakorlat.edzesterv_id == Edzesterv.id,
+                or_(EdzestervGyakorlat.elvegzett.is_(True), EdzestervGyakorlat.ertekeles.is_not(None)),
+            )
+            .exists()
+        )
+    )
+    idk = list(db.scalars(ures_tervek))
+    if idk:
+        db.execute(delete(EdzestervGyakorlat).where(EdzestervGyakorlat.edzesterv_id.in_(idk)))
+        db.execute(delete(Edzesterv).where(Edzesterv.id.in_(idk)))

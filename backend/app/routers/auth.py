@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import delete, insert, select
 from sqlalchemy.exc import IntegrityError
 
+from app.ajanlas.edzesterv import erintetlen_mai_terv_torlese
 from app.deps import CurrentUser, DbSession
 from app.models import Cel, Felhasznalo, felhasznalo_cel
 from app.security import hash_pwd, verify_pwd
@@ -60,6 +61,8 @@ def me_modositas(adat: FelhasznaloUpdate, felhasznalo: CurrentUser, db: DbSessio
         raise HTTPException(422, "A nev nem lehet ures")   # NOT NULL oszlop
     for mezo, ertek in valtozasok.items():
         setattr(felhasznalo, mezo, ertek)
+    if "eszkozok" in valtozasok:
+        erintetlen_mai_terv_torlese(db, felhasznalo.id)   # a mai terv az uj eszkozokkel ujrageneralodik
     db.commit()
     db.refresh(felhasznalo)
     return felhasznalo
@@ -88,5 +91,6 @@ def me_celok_modositas(adat: CelValasztas, felhasznalo: CurrentUser, db: DbSessi
             insert(felhasznalo_cel),
             [{"felhasznalo_id": felhasznalo.id, "cel_id": cel_id} for cel_id in idk],
         )
+    erintetlen_mai_terv_torlese(db, felhasznalo.id)   # a mai terv az uj celra ujrageneralodik
     db.commit()
     return sorted(celok, key=lambda c: c.nev)

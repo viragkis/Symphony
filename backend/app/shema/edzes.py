@@ -2,7 +2,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.models.konstansok import INTENZITASOK, TARGETEK
+from app.models.konstansok import ERTEKELESEK, INTENZITASOK, TARGETEK
 
 
 class GyakorlatPublic(BaseModel):
@@ -41,6 +41,7 @@ class EdzestervGyakorlatPublic(BaseModel):
     ismetlesek : int | None
     pihenoido_mp : int | None
     elvegzett : bool
+    ertekeles : str | None
 
 
 class EdzestervPublic(BaseModel):
@@ -53,4 +54,13 @@ class EdzestervPublic(BaseModel):
 
 
 class EdzestervGyakorlatUpdate(BaseModel):
-    elvegzett : bool
+    # PATCH: csak a megkuldott mezo valtozik; "ertekeles": null torli a visszajelzest
+    elvegzett : bool | None = None
+    ertekeles : str | None = None
+
+    @field_validator("ertekeles")
+    @classmethod
+    def ertekeles_valid(cls, ertek):
+        if ertek is not None and ertek not in ERTEKELESEK:
+            raise ValueError("Nem valid ertekeles")
+        return ertek

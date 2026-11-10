@@ -12,7 +12,7 @@ from sqlalchemy import (
 )
 
 from app.db import Base
-from app.models.konstansok import INTENZITASOK, TARGETEK, in_lista
+from app.models.konstansok import ERTEKELESEK, INTENZITASOK, TARGETEK, in_lista
 
 
 class Gyakorlat(Base):
@@ -42,6 +42,7 @@ class Edzesterv(Base):
 
 class EdzestervGyakorlat(Base):
     __tablename__ = "edzesterv_gyakorlat"
+    __table_args__ = (CheckConstraint(in_lista("ertekeles", ERTEKELESEK), name="ertekeles_ertek"),)
     edzesterv_id = Column(Integer, ForeignKey("edzesterv.id", ondelete="CASCADE"), primary_key=True)
     sorrend = Column(Integer, primary_key=True, autoincrement=False)
     gyakorlat_id = Column(Integer, ForeignKey("gyakorlat.id", ondelete="RESTRICT"), nullable=False)
@@ -49,3 +50,4 @@ class EdzestervGyakorlat(Base):
     ismetlesek = Column(Integer)
     pihenoido_mp = Column(Integer)
     elvegzett = Column(Boolean, nullable=False, server_default=false())
+    ertekeles = Column(String(20))  # NULL = nincs visszajelzes; 'tetszik' / 'nem_tetszik'

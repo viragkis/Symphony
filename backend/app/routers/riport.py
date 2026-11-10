@@ -2,11 +2,11 @@ from dataclasses import asdict
 from datetime import date, timedelta
 
 from fastapi import APIRouter
-from sqlalchemy import select
+from sqlalchemy import func, select
 
-from app.ajanlas.riport import atlag_ciklushossz, heti_energia, leggyakoribb_tunetek
+from app.ajanlas.riport import atlag_ciklushossz, heti_energia, leggyakoribb_tunetek, terv_kovetes
 from app.deps import CurrentUser, DbSession
-from app.models import Ciklus, NapiBejegyzes
+from app.models import Ciklus, Edzesterv, EdzestervGyakorlat, NapiBejegyzes
 from app.shema.riport import RiportPublic
 
 router = APIRouter(prefix="/api", tags=["riport"])
@@ -27,6 +27,18 @@ def riport(felhasznalo: CurrentUser, db: DbSession, ig: date | None = None):
     tunet_tol = ig - timedelta(days=TUNET_NAPOK - 1)
     havi_bejegyzesek = [b for b in bejegyzesek if b.datum >= tunet_tol]
 
+    # terv-kovetes: az utolso 30 nap tervei, hany gyakorlatot pipalt ki a felhasznalo
+    generalt, elvegzett = db.execute(
+        select(func.count(), func.count().filter(EdzestervGyakorlat.elvegzett.is_(True)))
+        .select_from(EdzestervGyakorlat)
+        .join(Edzesterv, Edzesterv.id == EdzestervGyakorlat.edzesterv_id)
+        .where(
+            Edzesterv.felhasznalo_id == felhasznalo.id,
+            Edzesterv.letrehozas_datum >= tunet_tol,
+            Edzesterv.letrehozas_datum <= ig,
+        )
+    ).one()
+
     return RiportPublic(
         tol=tol,
         ig=ig,
@@ -34,4 +46,5 @@ def riport(felhasznalo: CurrentUser, db: DbSession, ig: date | None = None):
         atlag_ciklushossz=atlag_ciklushossz(ciklusok),
         ciklusok_szama=len(ciklusok),
         tunetek=[{"nev": nev, "db": db_} for nev, db_ in leggyakoribb_tunetek(havi_bejegyzesek)],
+        terv_kovetes=terv_kovetes(generalt, elvegzett),
     )
