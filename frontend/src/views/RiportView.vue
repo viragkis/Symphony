@@ -23,6 +23,11 @@ const ciklushossz = computed(() => {
   const h = riport.adat?.atlag_ciklushossz
   return h == null ? '–' : h.toLocaleString('hu-HU', { minimumFractionDigits: 1 })
 })
+// a tervbe kerult gyakorlatok hany szazalekat pipalta ki (utolso 30 nap)
+const tervKovetes = computed(() => {
+  const sz = riport.adat?.terv_kovetes.szazalek
+  return sz == null ? '–' : `${sz}%`
+})
 
 onMounted(() => riport.betoltes())
 </script>
@@ -61,7 +66,7 @@ onMounted(() => riport.betoltes())
                     <span class="szam__felirat">Átlag ciklushossz</span>
                 </div>
                 <div class="kartya szam">
-                    <span class="szam__ertek">–</span>
+                    <span class="szam__ertek">{{ tervKovetes }}</span>
                     <span class="szam__felirat">Terv-követés</span>
                 </div>
             </div>

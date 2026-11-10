@@ -69,6 +69,12 @@ export interface Tunet {
   db: number
 }
 
+export interface TervKovetes {
+  generalt: number
+  elvegzett: number
+  szazalek: number | null
+}
+
 export interface Riport {
   tol: string
   ig: string
@@ -76,6 +82,7 @@ export interface Riport {
   atlag_ciklushossz: number | null
   ciklusok_szama: number
   tunetek: Tunet[]
+  terv_kovetes: TervKovetes
 }
 
 // A backend ciklus-semaja (/api/ciklus)
@@ -92,6 +99,8 @@ export interface Cel {
   nev: string
 }
 
+export type Ertekeles = 'tetszik' | 'nem_tetszik'
+
 export interface EdzestervGyakorlat {
   sorrend: number
   gyakorlat_id: number
@@ -104,6 +113,7 @@ export interface EdzestervGyakorlat {
   ismetlesek: number | null
   pihenoido_mp: number | null
   elvegzett: boolean
+  ertekeles: Ertekeles | null
 }
 
 export interface Edzesterv {
@@ -114,3 +124,4 @@ export interface Edzesterv {
   elvegzett: boolean // akkor igaz, ha minden gyakorlat elvegzett
   gyakorlatok: EdzestervGyakorlat[]
 }
+

@@ -117,9 +117,24 @@ function valtas(sorrend: number, esemeny: Event) {
               </svg>
             </span>
           </label>
+          <div class="ertek" role="group" :aria-label="`${g.nev}: tetszik-e?`">
+            <button class="ertek__gomb" type="button" :aria-pressed="g.ertekeles === 'tetszik'" @click="edzes.gyakorlatErtekeles(g.sorrend, 'tetszik')">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M7 11v9H4v-9h3zm0 0l4-8c1.5 0 2.5 1 2.5 2.5V9h5.2a1.8 1.8 0 011.8 2.1l-1.1 6.5A2.5 2.5 0 0117.9 20H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Tetszik
+            </button>
+            <button class="ertek__gomb" type="button" :aria-pressed="g.ertekeles === 'nem_tetszik'" @click="edzes.gyakorlatErtekeles(g.sorrend, 'nem_tetszik')">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M7 13V4H4v9h3zm0 0l4 8c1.5 0 2.5-1 2.5-2.5V15h5.2a1.8 1.8 0 001.8-2.1l-1.1-6.5A2.5 2.5 0 0017.9 4H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Nem tetszik
+            </button>
+          </div>
         </li>
       </ul>
 
+      <p class="sugo">A visszajelzésed alapján a következő tervekben többet kapsz abból, ami tetszik.</p>
       <p v-if="edzes.kesz" class="kesz" role="status">Szép munka, a mai edzésed kész!</p>
       <p v-if="edzes.mentesHiba" class="hiba" role="alert">Nem sikerült menteni, próbáld újra.</p>
 
@@ -227,7 +242,7 @@ function valtas(sorrend: number, esemeny: Event) {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: 16px 0;
+  padding: 16px 0 10px;
   cursor: pointer;
 }
 .sor__ikon {
@@ -285,6 +300,41 @@ function valtas(sorrend: number, esemeny: Event) {
 .sor:has(.sor__input:focus-visible) .sor__pipa {
   outline: 3px solid color-mix(in srgb, var(--c-primary) 45%, white);
   outline-offset: 2px;
+}
+/* tetszik / nem tetszik: a gyakorlat szovege alatt, az ikon szelessegevel behuzva */
+.ertek {
+  display: flex;
+  gap: 8px;
+  padding: 0 0 14px 58px;
+}
+.ertek__gomb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--c-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ertek__gomb[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  background: var(--c-blush);
+  color: var(--c-primary);
+}
+.ertek__gomb:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-primary) 45%, white);
+  outline-offset: 2px;
+}
+.sugo {
+  color: var(--c-muted);
+  font-size: 13px;
+  text-align: center;
 }
 
 .kesz {

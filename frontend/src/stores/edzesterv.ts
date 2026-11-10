@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import { api, ApiError } from '@/api/client'
-import type { Edzesterv } from '@/api/types'
+import type { Edzesterv, Ertekeles } from '@/api/types'
 import { maiDatum } from '@/utils/datum'
 
 /** toltes: kerdezzuk a szervert; nincs_ciklus: meg nincs ciklus-adat; lejart: a ciklus
@@ -45,8 +45,7 @@ export const useEdzestervStore = defineStore('edzesterv', () => {
   )
 
   /** Egy gyakorlat elvegzettnek jeloles / visszavonas. A jelolonegyzet azonnal atvalt, ha a
-   *  mentes nem sikerul, visszaallitjuk. A szerver valaszat nem hasznaljuk fel, igy gyors
-   *  egymas utani kattintasoknal sem ugralnak a jelolesek. */
+   *  mentes nem sikerul, visszaallitjuk.  */
   async function gyakorlatJeloles(sorrend: number, elvegzett: boolean) {
     const terv = adat.value
     const gyakorlat = terv?.gyakorlatok.find((g) => g.sorrend === sorrend)
@@ -62,5 +61,23 @@ export const useEdzestervStore = defineStore('edzesterv', () => {
     }
   }
 
-  return { allapot, adat, mentesHiba, elvegzettDarab, kesz, betoltes, gyakorlatJeloles }
+    /** Tetszik / nem tetszik visszajelzes. Ugyanazt ujra megnyomva torlodik. Azonnal valt,
+   *  hiba eseten visszaall. A KOVETKEZO tervek osszeallitasat befolyasolja, a maira nincs hatassal. */
+  async function gyakorlatErtekeles(sorrend: number, ertek: Ertekeles) {
+    const terv = adat.value
+    const gyakorlat = terv?.gyakorlatok.find((g) => g.sorrend === sorrend)
+    if (!terv || !gyakorlat) return
+    const elozo = gyakorlat.ertekeles
+    const uj = elozo === ertek ? null : ertek
+    mentesHiba.value = false
+    gyakorlat.ertekeles = uj
+    try {
+      await api.patch(`/api/edzesterv/${terv.id}/gyakorlatok/${sorrend}`, { ertekeles: uj })
+    } catch {
+      gyakorlat.ertekeles = elozo
+      mentesHiba.value = true
+    }
+  }
+
+  return { allapot, adat, mentesHiba, elvegzettDarab, kesz, betoltes, gyakorlatJeloles, gyakorlatErtekeles }
 })
