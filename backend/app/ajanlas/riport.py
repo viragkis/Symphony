@@ -70,6 +70,10 @@ def leggyakoribb_tunetek(bejegyzesek: list[NapiBejegyzes], db: int = 5) -> list[
                 szamlalo[tunet] += 1
     return szamlalo.most_common(db)
 
+def terv_kovetes(generalt: int, elvegzett: int) -> dict:
+    #a tervbe kerult gyakorlatok hany szazalekat pipalta ki a felhasznalo
+    szazalek = round(100 * elvegzett / generalt) if generalt else None
+    return {"generalt": generalt, "elvegzett": elvegzett, "szazalek": szazalek}
 
 def atlag_ciklushossz(ciklusok: list[Ciklus]) -> float | None:
     #A lezárt ciklusok átlagos hossza (az irreális értékeket kihagyja).
