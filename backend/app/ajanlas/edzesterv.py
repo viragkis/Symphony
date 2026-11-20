@@ -134,7 +134,7 @@ def gyakorlatok_valasztasa(jeloltek: list[Gyakorlat], kedveltseg: dict[int, int]
     return valasztott
 
 
-def edzes_ajanlas(osszes: list[Gyakorlat], terheles: dict[str, int], kedveltseg: dict[int, int], fazis: str, cel_nev: str, rng: random.Random | None = None,) -> list[TervElem]:
+def edzes_ajanlas_regi(osszes: list[Gyakorlat], terheles: dict[str, int], kedveltseg: dict[int, int], fazis: str, cel_nev: str, rng: random.Random | None = None,) -> list[TervElem]:
     #egy edzes: a legkevesbe terhelt izomcsoportokbol gyakorlatok, a cel szerinti sorozat/ismetles szammal
     rng = rng or random.Random()
     csoportok = jeloltek(osszes, fazis)
@@ -189,7 +189,7 @@ def edzesterv_generalas(db: Session, felhasznalo, fazis: str, ma: date | None = 
     ma = ma or date.today()
     cel = felhasznalo_cele(db, felhasznalo.id)
 
-    elemek = edzes_ajanlas(
+    elemek = edzes_ajanlas_regi(
         osszes=gyakorlatok(db, eszkozok_listaja(felhasznalo.eszkozok)),
         terheles=heti_terheles(db, felhasznalo.id, ma - timedelta(days=6)),  # a mai nappal egyutt 7 nap
         kedveltseg=kedveltseg(db, felhasznalo.id),
