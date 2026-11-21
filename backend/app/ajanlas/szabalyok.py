@@ -26,6 +26,18 @@ FAZIS_INTENZITAS = {
 PONT_ELONY = 2
 PONT_MASOD = 1
 
+# R8: ennyi vagy ennel kisebb napi energiaszintnel (1-5 skala) csokken az intenzitas
+ENERGIA_ALACSONY = 2
+
+# megjelenitesi nevek az indoklasok szovegehez
+FAZIS_NEV = {
+    "menstruacio": "menstruációs",
+    "follikularis": "follikuláris",
+    "ovulacio": "ovulációs",
+    "lutealis": "luteális",
+}
+INTENZITAS_NEV = {"alacsony": "alacsony", "kozepes": "közepes", "magas": "magas"}
+
 NAP_FELOSZTAS ={
     "A" : ("vall", "mell", "karok", "hat"),
     "B" : ("farizom", "combfeszito", "combhajlito", "vadli"),
