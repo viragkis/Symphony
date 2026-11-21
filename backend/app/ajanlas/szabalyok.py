@@ -25,18 +25,16 @@ FAZIS_INTENZITAS = {
 
 PONT_ELONY = 2
 PONT_MASOD = 1
+PONTOK = (PONT_ELONY, PONT_MASOD)
+
+KEDVELTSEG_HATAR =3
+ISMETLES_BUNTETES = 1
+
+# hany gyakorlat jut egy izomcsoportra egy edzesen
+GYAKORLAT_TARGETENKENT = 2
 
 # R8: ennyi vagy ennel kisebb napi energiaszintnel (1-5 skala) csokken az intenzitas
 ENERGIA_ALACSONY = 2
-
-# megjelenitesi nevek az indoklasok szovegehez
-FAZIS_NEV = {
-    "menstruacio": "menstruációs",
-    "follikularis": "follikuláris",
-    "ovulacio": "ovulációs",
-    "lutealis": "luteális",
-}
-INTENZITAS_NEV = {"alacsony": "alacsony", "kozepes": "közepes", "magas": "magas"}
 
 NAP_FELOSZTAS ={
     "A" : ("vall", "mell", "karok", "hat"),
@@ -50,9 +48,34 @@ UTEMEZES = ("edzes", "pihenes", "edzes", "pihenes", "edzes", "szabad", "szabad")
 # az edzesnapok jelei sorrendben (a NAP_FELOSZTAS kulcsai)
 EDZESNAP_JELEK = ("A", "B", "C")
 
+ALAP_CEL = "altalanos"
+
 #modosithato
 CEL_PARAMETEREK = {
     "fogyas":       {"sorozat": 3, "ismetles": 15, "pihenoido_mp": 30},
     "tomegnoveles": {"sorozat": 3, "ismetles": 8,  "pihenoido_mp": 90},
     "altalanos":    {"sorozat": 3, "ismetles": 12, "pihenoido_mp": 60},
 }
+
+
+# megjelenitesi nevek az indoklasok szovegehez
+FAZIS_NEV = {
+    "menstruacio": "menstruációs",
+    "follikularis": "follikuláris",
+    "ovulacio": "ovulációs",
+    "lutealis": "luteális",
+}
+INTENZITAS_NEV = {"alacsony": "alacsony", "kozepes": "közepes", "magas": "magas"}
+
+TARGET_NEV = {
+    "vall": "váll",
+    "mell": "mell",
+    "has": "has",
+    "hat": "hát",
+    "farizom": "farizom",
+    "combfeszito": "combfeszítő",
+    "combhajlito": "combhajlító",
+    "vadli": "vádli",
+    "karok": "karok",
+}
+CEL_NEV = {"fogyas": "fogyás", "tomegnoveles": "tömegnövelés", "altalanos": "általános"}
