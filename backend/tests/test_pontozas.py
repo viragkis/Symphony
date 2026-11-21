@@ -19,13 +19,12 @@ def test_kedveltseg_szamit_es_korlatozott():
 
 
 def test_ismetles_buntetese():
-    g = gy(1, "has", "magas")
-    assert pontszam(g, INT, {}, {1})[0] == 1
+    assert pontszam(gy(1, "has", "magas"), INT, {}, {1})[0] == 1
 
 
 def test_kezzel_szamolt_pelda_es_indoklas():
     g = gy(7, "has", "kozepes", nev="Hasprés")
-    pont, ok = pontszam(g, INT, {7: 1}, {7})  # +1 (masodlagos) +1 (kedvelt) -1 (ismetles)
+    pont, szoveg = pontszam(g, INT, {7: 1}, {7})  # +1 (masodlagos) +1 (kedvelt) -1 (ismetles)
     assert pont == 1
-    assert ok.szabaly == "R6" and ok.ertek == "1"
-    assert "Hasprés" in ok.szoveg and "intenzitás-illeszkedés +1" in ok.szoveg
+    assert szoveg.startswith("R6: Hasprés: 1 pont")
+    assert "intenzitás-illeszkedés +1" in szoveg

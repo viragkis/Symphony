@@ -1,7 +1,7 @@
-# az uj ajanlo tiszta logikaja: nincs adatbazis, sima ertekekkel tesztelheto
-# a gyakorlatok olyan objektumok, amiknek van id, nev, eszkoz, intenzitas es target attributuma
-from collections.abc import Callable
-from dataclasses import dataclass
+# az ajanlo algoritmus: tiszta fuggvenyek, nincs adatbazis, sima ertekekkel tesztelheto
+# gyakorlat: olyan objektum, aminek van id, nev, eszkoz, intenzitas es target attributuma
+# egy nap: {"datum", "tipus", "fazis", "indoklas": [szoveg], "gyakorlatok": [{...}]}
+# minden indoklas szovege a szabaly azonositojaval kezdodik (R1...R10, lasd SZABALYOK)
 from datetime import date, timedelta
 
 from app.ajanlas.szabalyok import (
@@ -21,213 +21,138 @@ from app.ajanlas.szabalyok import (
     TARGET_NEV,
     UTEMEZES,
 )
-from app.ajanlas.tipusok import Edzesnap, Ok, TervElem
 from app.models.konstansok import INTENZITASOK
 
-
-
-#R1
-@dataclass(frozen=True)
-class NapKeret:
-    datum: date
-    tipus: str  # NAP_TIPUSOK valamelyike
-    jel: str | None  # edzesnapon A / B / C, egyebkent None
-
-
-def het_napjai(kezdo: date) -> list[NapKeret]:
-    #R1: a kezdo naptol szamolt 7 nap, a napok tipusaval es az edzesnapok jelevel.
-    jelek = iter(EDZESNAP_JELEK)
-    napok = []
-    for i, tipus in enumerate(UTEMEZES):
-        jel = next(jelek) if tipus == "edzes" else None
-        napok.append(NapKeret(kezdo + timedelta(days=i), tipus, jel))
-    return napok
-
-
-#R2, R8 intenzitas
 
 def _nevek(intenzitasok: tuple[str, ...], elvalaszto: str = ", ") -> str:
     return elvalaszto.join(INTENZITAS_NEV[i] for i in intenzitasok)
 
 
-def _egy_fokkal_lejjebb(intenzitasok: tuple[str, ...]) -> tuple[str, ...]:
-    """Minden intenzitas egy szinttel alacsonyabb (az 'alacsony' alatt nincs tovabb); a sorrend marad."""
-    uj: list[str] = []
-    for intenzitas in intenzitasok:
-        lejjebb = INTENZITASOK[max(INTENZITASOK.index(intenzitas) - 1, 0)]
-        if lejjebb not in uj:
-            uj.append(lejjebb)
-    return tuple(uj)
+# R1: heti utemezes - (datum, tipus, jel) harmasok; az edzesnapok sorban kapjak az A / B / C jelet
+def het_napjai(kezdo: date) -> list[tuple[date, str, str | None]]:
+    jelek = iter(EDZESNAP_JELEK)
+    napok = []
+    for i, tipus in enumerate(UTEMEZES):
+        jel = next(jelek) if tipus == "edzes" else None
+        napok.append((kezdo + timedelta(days=i), tipus, jel))
+    return napok
 
 
-def engedett_intenzitas(fazis: str, energia: int | None) -> tuple[tuple[str, ...], list[Ok]]:
-    #R2 + R8: a fazis szerinti intenzitasok (az elso elonyben, a masodik masodlagos),alacsony napi energiaszintnel egy fokkal lejjebb.Visszaadja az indoklasokat is."
+# R2, R8: engedett intenzitasok (az elso az elonyben reszesitett) es az indoklasuk
+def engedett_intenzitas(fazis: str, energia: int | None) -> tuple[tuple[str, ...], list[str]]:
     intenzitasok = FAZIS_INTENZITAS[fazis]
-    nev = FAZIS_NEV[fazis].capitalize()
-    if len(intenzitasok) == 1:
-        szoveg = f"{nev} fázis: csak {_nevek(intenzitasok)} intenzitású gyakorlatok engedettek."
-    else:
-        elonyben, masodlagos = intenzitasok
-        szoveg = (
-            f"{nev} fázis: előnyben {INTENZITAS_NEV[elonyben]}, "
-            f"másodlagosan {INTENZITAS_NEV[masodlagos]} intenzitású gyakorlatok."
-        )
-    okok = [Ok("R2", ",".join(intenzitasok), szoveg)]
+    indoklas = [f"R2: {FAZIS_NEV[fazis].capitalize()} fázis, engedett intenzitás: {_nevek(intenzitasok)}."]
 
     if energia is not None and energia <= ENERGIA_ALACSONY:
-        lejjebb = _egy_fokkal_lejjebb(intenzitasok)
-        if lejjebb != intenzitasok:  # ha mar a legalacsonyabb szinten vagyunk, nincs mit mondani
-            okok.append(
-                Ok(
-                    "R8",
-                    str(energia),
-                    f"Alacsony napi energiaszint ({energia}/5) miatt az intenzitás egy fokkal csökkent: "
-                    f"{_nevek(lejjebb)}.",
-                )
-            )
+        # minden intenzitas egy szinttel alacsonyabb (az alacsony alatt nincs tovabb), az ismetlodes kimarad
+        lejjebb = tuple(dict.fromkeys(INTENZITASOK[max(INTENZITASOK.index(i) - 1, 0)] for i in intenzitasok))
+        if lejjebb != intenzitasok:
+            indoklas.append(f"R8: Alacsony napi energiaszint ({energia}/5), ezért az intenzitás egy fokkal csökkent: "
+                            f"{_nevek(lejjebb)}.")
             intenzitasok = lejjebb
-    return intenzitasok, okok
+    return intenzitasok, indoklas
 
 
-#R4 eszkoz
-def eszkozok_listaja(szoveg: str | None) -> list[str]:
-    return [e.strip() for e in (szoveg or "").split(",") if e.strip()]
-
-
-def elerheto_gyakorlatok(osszes: list, eszkozok: list[str]) -> list:
-    #R4: az eszkoz nelkuli (sajat testsuly) es a felhasznalo eszkozeivel vegezheto gyakorlatok. Az edzoteremben kezisulyzo is van.
-    van = set(eszkozok)
-    if "edzoterem" in van:
-        van.add("kezisulyzo")
-    return [g for g in osszes if g.eszkoz is None or g.eszkoz in van]
-
-
-#R6 pontozas
-def pontszam(gyakorlat, intenzitasok: tuple[str, ...], kedveltseg: dict[int, int], hasznalt: set[int]) -> tuple[int, Ok]:
-    #R6: pont = intenzitas-illeszkedes (0..2) + kedveltseg (-3..3) - ismetles (1, ha mar szerepelt).
+# R6: pont = intenzitas-illeszkedes (0..2) + kedveltseg (-3..3) - ismetles (1, ha mar szerepelt)
+def pontszam(gyakorlat, intenzitasok: tuple[str, ...], kedveltseg: dict[int, int], hasznalt: set[int]) -> tuple[int, str]:
+    illeszkedes = 0
     if gyakorlat.intenzitas in intenzitasok:
         illeszkedes = PONTOK[intenzitasok.index(gyakorlat.intenzitas)]
-    else:
-        illeszkedes = 0
     kedv = max(-KEDVELTSEG_HATAR, min(KEDVELTSEG_HATAR, kedveltseg.get(gyakorlat.id, 0)))
     ismetles = -ISMETLES_BUNTETES if gyakorlat.id in hasznalt else 0
     pont = illeszkedes + kedv + ismetles
-    szoveg = (
-        f"{gyakorlat.nev}: {pont} pont (intenzitás-illeszkedés {illeszkedes:+d}, "
-        f"kedveltség {kedv:+d}, ismétlés {ismetles:+d})."
-    )
-    return pont, Ok("R6", str(pont), szoveg)
+    return pont, (f"R6: {gyakorlat.nev}: {pont} pont (intenzitás-illeszkedés {illeszkedes:+d}, "
+                  f"kedveltség {kedv:+d}, ismétlés {ismetles:+d}).")
 
 
-#R5,R10 izomcsoport
-def tartalek_intenzitasok(intenzitasok: tuple[str, ...]) -> list[str]:
-    #R5: az engedettnel alacsonyabb szintek (a kozelebbi elol), utana a magasabbak (a kozelebbi elol)."""
-    indexek = sorted(INTENZITASOK.index(i) for i in intenzitasok)
-    alacsonyabb = [INTENZITASOK[i] for i in range(indexek[0] - 1, -1, -1)]
-    magasabb = [INTENZITASOK[i] for i in range(indexek[-1] + 1, len(INTENZITASOK))]
-    return alacsonyabb + magasabb
-
-
-def csoport_valasztas(elerheto: list, target: str, intenzitasok: tuple[str, ...], kedveltseg: dict[int, int], hasznalt: set[int]) -> tuple[list[tuple], list[Ok]]:
-    #Egy izomcsoport gyakorlatai: pont szerint csokkenoen, egyenlo pontnal id szerint.Visszaadja a (gyakorlat, R6-indoklas) parokat es a csoport szintu indoklasokat (R5, R10)."""
+# R5, R10: egy izomcsoport gyakorlatai - ([(gyakorlat, indoklas)], a csoport szintu indoklasok)
+def csoport_gyakorlatai(elerheto: list, target: str, intenzitasok: tuple[str, ...], kedveltseg: dict[int, int],
+                        hasznalt: set[int]) -> tuple[list[tuple], list[str]]:
     nev = TARGET_NEV[target].capitalize()
     sajat = [g for g in elerheto if g.target == target]
     jeloltek = [g for g in sajat if g.intenzitas in intenzitasok]
-    okok: list[Ok] = []
+    indoklas = []
 
     if not jeloltek:
-        for tartalek in tartalek_intenzitasok(intenzitasok):
-            jeloltek = [g for g in sajat if g.intenzitas == tartalek]
+        # R5: a legkozelebbi masik intenzitas, ahol van gyakorlat; elobb az alacsonyabbak, utana a magasabbak
+        legalacsonyabb = min(INTENZITASOK.index(i) for i in intenzitasok)
+        legmagasabb = max(INTENZITASOK.index(i) for i in intenzitasok)
+        tartalek = list(INTENZITASOK[:legalacsonyabb])[::-1] + list(INTENZITASOK[legmagasabb + 1:])
+        for masik in tartalek:
+            jeloltek = [g for g in sajat if g.intenzitas == masik]
             if jeloltek:
-                okok.append(Ok(
-                    "R5", tartalek,
-                    f"{nev}: nincs {_nevek(intenzitasok, ' vagy ')} intenzitású gyakorlat, "
-                    f"ezért a legközelebbi elérhető szint jött: {INTENZITAS_NEV[tartalek]}.",
-                ))
+                indoklas.append(f"R5: {nev}: nincs {_nevek(intenzitasok, ' vagy ')} intenzitású gyakorlat, "
+                                f"ezért a legközelebbi elérhető szint jött: {INTENZITAS_NEV[masik]}.")
                 break
 
     if not jeloltek:
-        okok.append(Ok("R10", target, f"{nev}: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad."))
-        return [], okok
+        return [], [f"R10: {nev}: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad."]
 
-    pontozott = [(g, *pontszam(g, intenzitasok, kedveltseg, hasznalt)) for g in jeloltek]
-    pontozott.sort(key=lambda x: (-x[1], x[0].id))
-    return [(g, ok) for g, _, ok in pontozott[:GYAKORLAT_TARGETENKENT]], okok
-
-
-# R7 cel
-def cel_parameterek(cel_nev: str | None) -> tuple[dict, Ok]:
-    if cel_nev in CEL_PARAMETEREK:
-        kulcs, elo = cel_nev, f"Cél: {CEL_NEV[cel_nev]}"
-    else:
-        kulcs, elo = ALAP_CEL, "Nincs kiválasztott cél, általános paraméterek"
-    p = CEL_PARAMETEREK[kulcs]
-    return p, Ok("R7", kulcs, f"{elo}: {p['sorozat']} sorozat × {p['ismetles']} ismétlés, {p['pihenoido_mp']} mp pihenő.")
+    # legtobb pont elol, egyenlo pontnal a kisebb id (az id egyedi, ezert a gyakorlatokat nem hasonlitja ossze)
+    pontozott = []
+    for gyakorlat in jeloltek:
+        pont, szoveg = pontszam(gyakorlat, intenzitasok, kedveltseg, hasznalt)
+        pontozott.append((-pont, gyakorlat.id, gyakorlat, szoveg))
+    pontozott.sort()
+    return [(g, szoveg) for _, _, g, szoveg in pontozott[:GYAKORLAT_TARGETENKENT]], indoklas
 
 
-# edzesnap, pihenonap, szabad nap 
-def edzesnap_osszeallit(nap: NapKeret, fazis: str, energia: int | None, cel_nev: str | None,
-                        elerheto: list, kedveltseg: dict[int, int], hasznalt: set[int]) -> Edzesnap:
-    intenzitasok, okok = engedett_intenzitas(fazis, energia)
-    csoportok = NAP_FELOSZTAS[nap.jel]
-    parameterek, cel_ok = cel_parameterek(cel_nev)
-    okok = [
-        Ok("R1", "edzes", f"Edzésnap ({nap.jel}) a heti ütemezés szerint."),
-        *okok,
-        Ok("R3", nap.jel, f"{nap.jel}-nap izomcsoportjai: {', '.join(TARGET_NEV[t] for t in csoportok)}."),
-        cel_ok,
+# R1, R2, R3, R5, R6, R7, R8, R10: egy edzesnap
+def edzesnap(datum: date, jel: str, fazis: str, energia: int | None, cel_nev: str | None, elerheto: list,
+             kedveltseg: dict[int, int], hasznalt: set[int]) -> dict:
+    intenzitasok, indoklas = engedett_intenzitas(fazis, energia)
+    csoportok = NAP_FELOSZTAS[jel]
+    cel = cel_nev if cel_nev in CEL_PARAMETEREK else ALAP_CEL  # R7
+    p = CEL_PARAMETEREK[cel]
+    indoklas = [
+        f"R1: Edzésnap ({jel}) a heti ütemezés szerint.",
+        *indoklas,
+        f"R3: {jel}-nap izomcsoportjai: {', '.join(TARGET_NEV[t] for t in csoportok)}.",
+        f"R7: Cél: {CEL_NEV[cel]}: {p['sorozat']} sorozat × {p['ismetles']} ismétlés, {p['pihenoido_mp']} mp pihenő.",
     ]
 
-    elemek: list[TervElem] = []
-    kivalasztott = set(hasznalt)
+    gyakorlatok = []
     for target in csoportok:
-        talalatok, csoport_okok = csoport_valasztas(elerheto, target, intenzitasok, kedveltseg, kivalasztott)
-        okok.extend(csoport_okok)
-        for gyakorlat, ok in talalatok:
-            elemek.append(TervElem(gyakorlat.id, parameterek["sorozat"], parameterek["ismetles"],
-                                   parameterek["pihenoido_mp"], [ok]))
-            kivalasztott.add(gyakorlat.id)
-    return Edzesnap(nap.datum, "edzes", fazis, elemek, okok)
+        talalatok, csoport_indoklas = csoport_gyakorlatai(elerheto, target, intenzitasok, kedveltseg, hasznalt)
+        indoklas += csoport_indoklas
+        for g, szoveg in talalatok:
+            gyakorlatok.append({"id": g.id, "nev": g.nev, "izomcsoport": g.target, "intenzitas": g.intenzitas,
+                                "eszkoz": g.eszkoz, "sorozat": p["sorozat"], "ismetles": p["ismetles"],
+                                "pihenoido_mp": p["pihenoido_mp"], "indoklas": szoveg})
+    return {"datum": datum, "tipus": "edzes", "fazis": fazis, "indoklas": indoklas, "gyakorlatok": gyakorlatok}
 
 
-def pihenonap_uzenet(elozo_csoportok: list[str]) -> Ok:
-    #R9: szoveges javaslat az elozo edzesnap utan.
-    if elozo_csoportok:
-        lista = ", ".join(TARGET_NEV[t] for t in elozo_csoportok)
-        szoveg = f"Tegnap edzettél ({lista}), ma pihenj, és sétálj egy nagyot."
-    else:
-        szoveg = "Tegnap edzésnap volt, ma pihenj, és sétálj egy nagyot."
-    return Ok("R9", ",".join(elozo_csoportok), szoveg)
-
-
-# heti terv 
-
-def heti_terv(kezdo: date, fazis_fuggveny: Callable[[date], str], gyakorlatok: list, eszkozok: list[str],
+# a het: fazisok = {datum: fazis} a het mind a 7 napjara (kivulrol kapja, igy fuggetlen a fazisbecslestol)
+def heti_terv(kezdo: date, fazisok: dict[date, str], gyakorlatok: list, eszkozok: list[str],
               cel_nev: str | None = None, kedveltseg: dict[int, int] | None = None,
-              elozo_het: set[int] | None = None, energiak: dict[date, int] | None = None) -> list[Edzesnap]:
-    #A teljes het terve. A fazist fuggvenyen keresztul kapja, igy az adatbazistol fuggetlen.Ha a fazisbecsles hibat dob (pl. tul hosszu ciklus), az felfele terjed.
+              elozo_het: set[int] | None = None, energiak: dict[date, int] | None = None) -> list[dict]:
     kedveltseg = kedveltseg or {}
     energiak = energiak or {}
-    hasznalt = set(elozo_het or ())  # az elozo heti es a heten mar kivalasztott gyakorlatok
-    elerheto = elerheto_gyakorlatok(gyakorlatok, eszkozok)
-    target_szerint = {g.id: g.target for g in elerheto}
+    hasznalt = set(elozo_het or ())  # az elozo heti es a heten mar kivalasztott gyakorlatok (R6 ismetles)
 
-    napok: list[Edzesnap] = []
-    elozo_csoportok: list[str] = []
-    for keret in het_napjai(kezdo):
-        fazis = fazis_fuggveny(keret.datum)
-        if keret.tipus == "edzes":
-            nap = edzesnap_osszeallit(keret, fazis, energiak.get(keret.datum), cel_nev, elerheto, kedveltseg, hasznalt)
-            hasznalt.update(e.gyakorlat_id for e in nap.elemek)
-            elozo_csoportok = list(dict.fromkeys(target_szerint[e.gyakorlat_id] for e in nap.elemek))
-        elif keret.tipus == "pihenes":
-            nap = Edzesnap(keret.datum, "pihenes", fazis, [], [
-                Ok("R1", "pihenes", "Pihenőnap a heti ütemezés szerint."),
-                pihenonap_uzenet(elozo_csoportok),
-            ])
+    # R4: az eszkoz nelkuli es a felhasznalo eszkozeivel vegezheto gyakorlatok; az edzoteremben kezisulyzo is van
+    van = set(eszkozok)
+    if "edzoterem" in van:
+        van.add("kezisulyzo")
+    elerheto = [g for g in gyakorlatok if g.eszkoz is None or g.eszkoz in van]
+
+    napok = []
+    elozo_csoportok = []  # a legutobbi edzesnapon tenylegesen edzett izomcsoportok
+    for datum, tipus, jel in het_napjai(kezdo):
+        fazis = fazisok[datum]
+        if tipus == "edzes":
+            nap = edzesnap(datum, jel, fazis, energiak.get(datum), cel_nev, elerheto, kedveltseg, hasznalt)
+            hasznalt.update(e["id"] for e in nap["gyakorlatok"])
+            elozo_csoportok = list(dict.fromkeys(e["izomcsoport"] for e in nap["gyakorlatok"]))
+        elif tipus == "pihenes":
+            lista = ", ".join(TARGET_NEV[t] for t in elozo_csoportok)
+            reszlet = f" ({lista})" if lista else ""
+            nap = {"datum": datum, "tipus": tipus, "fazis": fazis, "gyakorlatok": [], "indoklas": [
+                "R1: Pihenőnap a heti ütemezés szerint.",
+                f"R9: Tegnap edzettél{reszlet}, ma pihenj, és sétálj egy nagyot.",
+            ]}
         else:
-            nap = Edzesnap(keret.datum, "szabad", fazis, [], [
-                Ok("R1", "szabad", "Szabad nap: nincs előírt mozgás."),
-            ])
+            nap = {"datum": datum, "tipus": tipus, "fazis": fazis, "gyakorlatok": [],
+                   "indoklas": ["R1: Szabad nap: nincs előírt mozgás."]}
         napok.append(nap)
     return napok
