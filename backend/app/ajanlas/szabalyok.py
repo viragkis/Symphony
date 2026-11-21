@@ -1,3 +1,4 @@
+
 #szabalyrendszer az edzestervhez
 SZABALYOK = {
     "R1" : "heti utemezes",
@@ -12,6 +13,8 @@ SZABALYOK = {
     "R10" : "hianyzo gyakorlat jelzese", #ha nincs az adott felteteleknek megfelelő csoport
 }
 
+NAP_TIPUSOK = ("edzes", "pihenes", "szabad")
+
 #az első elem előnyben (+2), a második másodlagos (+1)
 FAZIS_INTENZITAS = {
     "menstruacio":  ("alacsony",),
@@ -24,5 +27,14 @@ PONT_ELONY = 2
 PONT_MASOD = 1
 
 NAP_FELOSZTAS ={
-    "A" : ()
+    "A" : ("vall", "mell", "karok", "hat"),
+    "B" : ("farizom", "combfeszito", "combhajlito", "vadli"),
+    "C" : ("has", "farizom", "mell", "hat"),
+}
+
+#modosithato
+CEL_PARAMETEREK = {
+    "fogyas":       {"sorozat": 3, "ismetles": 15, "pihenoido_mp": 30},
+    "tomegnoveles": {"sorozat": 3, "ismetles": 8,  "pihenoido_mp": 90},
+    "altalanos":    {"sorozat": 3, "ismetles": 12, "pihenoido_mp": 60},
 }
