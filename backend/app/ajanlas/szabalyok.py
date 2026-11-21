@@ -32,6 +32,12 @@ NAP_FELOSZTAS ={
     "C" : ("has", "farizom", "mell", "hat"),
 }
 
+# R1: a het napjai sorban; edzes, pihenes, edzes, pihenes, edzes, majd ket szabad nap
+UTEMEZES = ("edzes", "pihenes", "edzes", "pihenes", "edzes", "szabad", "szabad")
+
+# az edzesnapok jelei sorrendben (a NAP_FELOSZTAS kulcsai)
+EDZESNAP_JELEK = ("A", "B", "C")
+
 #modosithato
 CEL_PARAMETEREK = {
     "fogyas":       {"sorozat": 3, "ismetles": 15, "pihenoido_mp": 30},
