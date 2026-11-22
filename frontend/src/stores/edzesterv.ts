@@ -20,6 +20,7 @@ export const useEdzestervStore = defineStore('edzesterv', () => {
   const allapot = ref<EdzestervAllapot>('toltes')
   const adat = ref<Edzesterv | null>(null)
   const mentesHiba = ref(false)
+  const uzenet = ref('') // 409 eseten a szerver szovege (pihenonap / szabad nap / nincs gyakorlat)
 
   async function betoltes() {
     allapot.value = 'toltes'
@@ -33,7 +34,10 @@ export const useEdzestervStore = defineStore('edzesterv', () => {
       const statusz = hiba instanceof ApiError ? hiba.status : 0
       if (statusz === 404) allapot.value = 'nincs_ciklus'
       else if (statusz === 422) allapot.value = 'lejart'
-      else if (statusz === 409) allapot.value = 'nincs_gyakorlat'
+      else if (statusz === 409) {
+        allapot.value = 'nincs_gyakorlat'
+        uzenet.value = hiba instanceof ApiError ? hiba.message : ''
+      }
       else allapot.value = 'hiba'
     }
   }
@@ -79,5 +83,5 @@ export const useEdzestervStore = defineStore('edzesterv', () => {
     }
   }
 
-  return { allapot, adat, mentesHiba, elvegzettDarab, kesz, betoltes, gyakorlatJeloles, gyakorlatErtekeles }
+  return { allapot, adat, mentesHiba, uzenet,elvegzettDarab, kesz, betoltes, gyakorlatJeloles, gyakorlatErtekeles }
 })

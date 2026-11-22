@@ -50,8 +50,8 @@ function valtas(sorrend: number, esemeny: Event) {
     </div>
 
     <div v-else-if="edzes.allapot === 'nincs_gyakorlat'" class="kartya uzenet">
-      <p>A mai fázishoz és az eszközeidhez most nincs illő gyakorlat. Az eszközeidet a profilodban állíthatod.</p>
-      <RouterLink to="/profil">Profil</RouterLink>
+      <p>{{ edzes.uzenet }}</p>
+      <RouterLink v-if="edzes.uzenet.startsWith('Nincs')" to="/profil">Profil</RouterLink>
     </div>
 
     <div v-else-if="edzes.allapot === 'hiba'" class="kartya uzenet">
