@@ -39,7 +39,7 @@ ENERGIA_ALACSONY = 2
 NAP_FELOSZTAS ={
     "A" : ("vall", "mell", "karok", "hat"),
     "B" : ("farizom", "combfeszito", "combhajlito", "vadli"),
-    "C" : ("has", "farizom", "mell", "hat"),
+    "C" : ("has", "farizom", "mell", "hat", "egesz_test"),
 }
 
 # R1: a het napjai sorban; edzes, pihenes, edzes, pihenes, edzes, majd ket szabad nap
