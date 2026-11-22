@@ -77,5 +77,6 @@ TARGET_NEV = {
     "combhajlito": "combhajlító",
     "vadli": "vádli",
     "karok": "karok",
+    "egesz_test" : "egész test",
 }
 CEL_NEV = {"fogyas": "fogyás", "tomegnoveles": "tömegnövelés", "altalanos": "általános"}

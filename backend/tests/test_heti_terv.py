@@ -77,7 +77,7 @@ def test_a_nap_csak_a_sajat_izomcsoportjait_terheli():
 
 def test_r10_a_hianyzo_combfeszito_jelzese():
     # a seedben nincs combfeszito gyakorlat -> az A-napon R10 jelzes kell
-    r10 = [szoveg for szoveg in terv()[0]["indoklas"] if szoveg.startswith("R10")]
+    r10 = [szoveg for szoveg in terv()[2]["indoklas"] if szoveg.startswith("R10")]
     assert len(r10) == 1 and "Combfeszítő" in r10[0]
 
 

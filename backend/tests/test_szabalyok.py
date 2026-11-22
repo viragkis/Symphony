@@ -15,7 +15,7 @@ def test_intenzitasok_ervenyesek_es_nem_ismetlodnek():
 
 def test_felosztas_lefedi_az_osszes_izomcsoportot():
     benne = {t for csoportok in NAP_FELOSZTAS.values() for t in csoportok}
-    assert benne == set(TARGETEK) - {"egesz_test"}
+    assert benne == set(TARGETEK) 
 
 
 def test_minden_celhez_van_parameter():

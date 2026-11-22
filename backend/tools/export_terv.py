@@ -3,6 +3,10 @@
 #Futtatas a backend mappabol:
 #python -m tools.export_terv --ciklus-kezdet 2026-11-10 --kezdo 2026-11-23 --cel fogyas --eszkozok kezisulyzo,gumi_szalag
 
+
+#python -m tools.export_terv --ciklus-kezdet 2026-11-18 --ciklus-hossz 28 --verzes-nap 5 --kezdo 2026-11-22 --cel altalanos --eszkozok ugrokotel --kimenet A_het1.json
+#python -m tools.export_terv --ciklus-kezdet 2026-11-18 --ciklus-hossz 28 --verzes-nap 5 --kezdo 2026-11-22 --cel tomegnoveles --eszkozok gumi_szalag --kimenet B_het1.json
+
 #Kimenet: terv.json es terv.md (a --kimenet kapcsoloval masik helyre is irhato).
 
 import argparse

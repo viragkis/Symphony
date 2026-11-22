@@ -1,0 +1,280 @@
+{
+  "bemenet": {
+    "kezdo": "2026-11-22",
+    "ciklus_kezdet": "2026-11-18",
+    "ciklus_hossz": 28,
+    "verzes_nap": 5,
+    "cel": "altalanos",
+    "eszkozok": [
+      "ugrokotel"
+    ],
+    "energia": {}
+  },
+  "kod_verzio": "0a3896b-dirty",
+  "napok": [
+    {
+      "datum": "2026-11-22",
+      "tipus": "edzes",
+      "fazis": "menstruacio",
+      "indoklas": [
+        "R1: Edzésnap (A) a heti ütemezés szerint.",
+        "R2: Menstruációs fázis, engedett intenzitás: alacsony.",
+        "R3: A-nap izomcsoportjai: váll, mell, karok, hát.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő.",
+        "R10: Mell: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 3,
+          "nev": "Fekvőtámasz tartás",
+          "izomcsoport": "vall",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Fekvőtámasz tartás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 43,
+          "nev": "Fekvőtámasz felsőtest emelt helyzetben",
+          "izomcsoport": "vall",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Fekvőtámasz felsőtest emelt helyzetben: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 4,
+          "nev": "Hátsó fekvőtámasz tartás",
+          "izomcsoport": "karok",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Hátsó fekvőtámasz tartás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 18,
+          "nev": "Krallozás",
+          "izomcsoport": "hat",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Krallozás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 19,
+          "nev": "Törzs emelés",
+          "izomcsoport": "hat",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Törzs emelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 5
+    },
+    {
+      "datum": "2026-11-23",
+      "tipus": "pihenes",
+      "fazis": "follikularis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Pihenőnap a heti ütemezés szerint.",
+        "R9: Tegnap edzettél (váll, karok, hát), ma pihenj, és sétálj egy nagyot."
+      ],
+      "ciklus_nap": 6
+    },
+    {
+      "datum": "2026-11-24",
+      "tipus": "edzes",
+      "fazis": "follikularis",
+      "indoklas": [
+        "R1: Edzésnap (B) a heti ütemezés szerint.",
+        "R2: Follikuláris fázis, engedett intenzitás: magas, közepes.",
+        "R3: B-nap izomcsoportjai: farizom, combfeszítő, combhajlító, vádli.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő.",
+        "R10: Combfeszítő: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad.",
+        "R10: Combhajlító: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 8,
+          "nev": "Csípőemelés egy lábbal",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípőemelés egy lábbal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 29,
+          "nev": "Kitörésben szökdelés",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 50,
+          "nev": "Egy lábas szökdelés jobb-bal",
+          "izomcsoport": "vadli",
+          "intenzitas": "magas",
+          "eszkoz": "ugrokotel",
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Egy lábas szökdelés jobb-bal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 51,
+          "nev": "Duppla átugrás hátra",
+          "izomcsoport": "vadli",
+          "intenzitas": "magas",
+          "eszkoz": "ugrokotel",
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Duppla átugrás hátra: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 7
+    },
+    {
+      "datum": "2026-11-25",
+      "tipus": "pihenes",
+      "fazis": "follikularis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Pihenőnap a heti ütemezés szerint.",
+        "R9: Tegnap edzettél (farizom, vádli), ma pihenj, és sétálj egy nagyot."
+      ],
+      "ciklus_nap": 8
+    },
+    {
+      "datum": "2026-11-26",
+      "tipus": "edzes",
+      "fazis": "follikularis",
+      "indoklas": [
+        "R1: Edzésnap (C) a heti ütemezés szerint.",
+        "R2: Follikuláris fázis, engedett intenzitás: magas, közepes.",
+        "R3: C-nap izomcsoportjai: has, farizom, mell, hát, egész test.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő.",
+        "R10: Mell: nincs elérhető gyakorlat, ezért ez az izomcsoport kimarad."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 11,
+          "nev": "Bölcső tartás",
+          "izomcsoport": "has",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Bölcső tartás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 15,
+          "nev": "Bicikli",
+          "izomcsoport": "has",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Bicikli: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 8,
+          "nev": "Csípőemelés egy lábbal",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípőemelés egy lábbal: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1)."
+        },
+        {
+          "id": 9,
+          "nev": "Csípő emelés, lábujjhegyen",
+          "izomcsoport": "farizom",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípő emelés, lábujjhegyen: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 20,
+          "nev": "Pillangózás",
+          "izomcsoport": "hat",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Pillangózás: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 21,
+          "nev": "Törzsemelésben hajlás oldalra",
+          "izomcsoport": "hat",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Törzsemelésben hajlás oldalra: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 26,
+          "nev": "Burpee",
+          "izomcsoport": "egesz_test",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 9
+    },
+    {
+      "datum": "2026-11-27",
+      "tipus": "szabad",
+      "fazis": "follikularis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Szabad nap: nincs előírt mozgás."
+      ],
+      "ciklus_nap": 10
+    },
+    {
+      "datum": "2026-11-28",
+      "tipus": "szabad",
+      "fazis": "follikularis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Szabad nap: nincs előírt mozgás."
+      ],
+      "ciklus_nap": 11
+    }
+  ]
+}
