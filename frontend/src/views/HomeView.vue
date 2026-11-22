@@ -33,7 +33,11 @@ const edzesKartya = computed(() => {
     return { cim: `${osszes} gyakorlat`, alcim }
   }
   if (edzes.allapot === 'toltes') return { cim: 'Mai edzés', alcim: 'Betöltés…' }
-  if (edzes.allapot === 'nincs_gyakorlat') return { cim: 'Mai edzés', alcim: 'Nincs illő gyakorlat' }
+  if (edzes.allapot === 'nincs_gyakorlat') {
+    // a szerver 409-es szovege: vagy pihenonap / szabad nap, vagy tenyleg nincs gyakorlat
+    const nincsGyakorlat = edzes.uzenet.startsWith('Nincs')
+    return { cim: 'Mai edzés', alcim: nincsGyakorlat ? 'Nincs illő gyakorlat' : 'Ma nincs edzés, pihenj' }
+  }S
   if (edzes.allapot === 'hiba') return { cim: 'Mai edzés', alcim: 'Most nem érhető el' }
   return { cim: 'Mai edzés', alcim: 'Megnyitás' }
 })
