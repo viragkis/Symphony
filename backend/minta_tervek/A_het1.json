@@ -10,7 +10,7 @@
     ],
     "energia": {}
   },
-  "kod_verzio": "f936c76-dirty",
+  "kod_verzio": "3ec027e-dirty",
   "napok": [
     {
       "datum": "2026-11-22",
@@ -126,15 +126,15 @@
           "indoklas": "R6: Guggolásból felugrás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
         },
         {
-          "id": 7,
-          "nev": "Burpee",
+          "id": 10,
+          "nev": "Kitörésben szökdelés",
           "izomcsoport": "farizom",
           "intenzitas": "magas",
           "eszkoz": null,
           "sorozat": 3,
           "ismetles": 12,
           "pihenoido_mp": 60,
-          "indoklas": "R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+          "indoklas": "R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
         },
         {
           "id": 78,
@@ -250,17 +250,6 @@
           "indoklas": "R6: Bicikli: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
         },
         {
-          "id": 10,
-          "nev": "Kitörésben szökdelés",
-          "izomcsoport": "farizom",
-          "intenzitas": "magas",
-          "eszkoz": null,
-          "sorozat": 3,
-          "ismetles": 12,
-          "pihenoido_mp": 60,
-          "indoklas": "R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
-        },
-        {
           "id": 6,
           "nev": "Guggolásból felugrás",
           "izomcsoport": "farizom",
@@ -270,6 +259,17 @@
           "ismetles": 12,
           "pihenoido_mp": 60,
           "indoklas": "R6: Guggolásból felugrás: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1)."
+        },
+        {
+          "id": 10,
+          "nev": "Kitörésben szökdelés",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Kitörésben szökdelés: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1)."
         },
         {
           "id": 73,
@@ -316,6 +316,17 @@
           "indoklas": "R6: Pillangózás: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
         },
         {
+          "id": 7,
+          "nev": "Burpee",
+          "izomcsoport": "egesz_test",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
           "id": 89,
           "nev": "Hegymászó (Mountain Climber)",
           "izomcsoport": "egesz_test",
@@ -325,17 +336,6 @@
           "ismetles": 12,
           "pihenoido_mp": 60,
           "indoklas": "R6: Hegymászó (Mountain Climber): 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
-        },
-        {
-          "id": 88,
-          "nev": "Terpesz-zár szökdelés (Jumping Jack)",
-          "izomcsoport": "egesz_test",
-          "intenzitas": "kozepes",
-          "eszkoz": null,
-          "sorozat": 3,
-          "ismetles": 12,
-          "pihenoido_mp": 60,
-          "indoklas": "R6: Terpesz-zár szökdelés (Jumping Jack): 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
         }
       ],
       "ciklus_nap": 9

@@ -34,7 +34,7 @@ Indoklás:
 | Gyakorlat | Izomcsoport | Intenzitás | Sorozat × ismétlés | Pihenő |
 |---|---|---|---|---|
 | Guggolásból felugrás | farizom | magas | 3 × 8 | 90 mp |
-| Burpee | farizom | magas | 3 × 8 | 90 mp |
+| Kitörésben szökdelés | farizom | magas | 3 × 8 | 90 mp |
 | Ugró guggolás szűk terpeszben | combfeszítő | magas | 3 × 8 | 90 mp |
 | Bolgár guggolás saját testsúllyal | combfeszítő | közepes | 3 × 8 | 90 mp |
 | Egylábas csípőemelés saroktámasszal | combhajlító | magas | 3 × 8 | 90 mp |
@@ -48,7 +48,7 @@ Indoklás:
 - R3: B-nap izomcsoportjai: farizom, combfeszítő, combhajlító, vádli.
 - R7: Cél: tömegnövelés: 3 sorozat × 8 ismétlés, 90 mp pihenő.
 - R6: Guggolásból felugrás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
-- R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
+- R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Ugró guggolás szűk terpeszben: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Bolgár guggolás saját testsúllyal: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 - R6: Egylábas csípőemelés saroktámasszal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
@@ -68,14 +68,14 @@ Indoklás:
 |---|---|---|---|---|
 | Térdhúzás fekvőtámaszban | has | magas | 3 × 8 | 90 mp |
 | Bölcső tartás | has | magas | 3 × 8 | 90 mp |
-| Kitörésben szökdelés | farizom | magas | 3 × 8 | 90 mp |
 | Guggolásból felugrás | farizom | magas | 3 × 8 | 90 mp |
+| Kitörésben szökdelés | farizom | magas | 3 × 8 | 90 mp |
 | Robbanékony fekvőtámasz | mell | magas | 3 × 8 | 90 mp |
 | Fekvőtámasz széles kartartással | mell | közepes | 3 × 8 | 90 mp |
 | Nyújtott karú lehúzás gumi szalaggal | hát | magas | 3 × 8 | 90 mp |
 | Lapockaközelítés gumiszalaggal | hát | magas | 3 × 8 | 90 mp |
+| Burpee | egész test | magas | 3 × 8 | 90 mp |
 | Hegymászó (Mountain Climber) | egész test | magas | 3 × 8 | 90 mp |
-| Terpesz-zár szökdelés (Jumping Jack) | egész test | közepes | 3 × 8 | 90 mp |
 
 Indoklás:
 - R1: Edzésnap (C) a heti ütemezés szerint.
@@ -84,14 +84,14 @@ Indoklás:
 - R7: Cél: tömegnövelés: 3 sorozat × 8 ismétlés, 90 mp pihenő.
 - R6: Térdhúzás fekvőtámaszban: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Bölcső tartás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
-- R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Guggolásból felugrás: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1).
+- R6: Kitörésben szökdelés: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1).
 - R6: Robbanékony fekvőtámasz: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Fekvőtámasz széles kartartással: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 - R6: Nyújtott karú lehúzás gumi szalaggal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Lapockaközelítés gumiszalaggal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
+- R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Hegymászó (Mountain Climber): 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
-- R6: Terpesz-zár szökdelés (Jumping Jack): 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 
 ## 2026-11-27, péntek – szabad nap (follikuláris fázis, 10. ciklusnap)
 

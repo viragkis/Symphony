@@ -68,14 +68,14 @@ Indoklás:
 |---|---|---|---|---|
 | Bölcső tartás | has | magas | 3 × 15 | 30 mp |
 | Bicikli | has | magas | 3 × 15 | 30 mp |
-| Burpee | farizom | magas | 3 × 15 | 30 mp |
 | Kitörésben szökdelés | farizom | magas | 3 × 15 | 30 mp |
+| Guggolás kirúgással | farizom | közepes | 3 × 15 | 30 mp |
 | Robbanékony fekvőtámasz | mell | magas | 3 × 15 | 30 mp |
 | Fekvőtámasz széles kartartással | mell | közepes | 3 × 15 | 30 mp |
 | Csípőemelés egy lábbal | hát | magas | 3 × 15 | 30 mp |
 | Pillangózás | hát | közepes | 3 × 15 | 30 mp |
+| Burpee | egész test | magas | 3 × 15 | 30 mp |
 | Hegymászó (Mountain Climber) | egész test | magas | 3 × 15 | 30 mp |
-| Terpesz-zár szökdelés (Jumping Jack) | egész test | közepes | 3 × 15 | 30 mp |
 
 Indoklás:
 - R1: Edzésnap (C) a heti ütemezés szerint.
@@ -84,14 +84,14 @@ Indoklás:
 - R7: Cél: fogyás: 3 sorozat × 15 ismétlés, 30 mp pihenő.
 - R6: Bölcső tartás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Bicikli: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
-- R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
+- R6: Guggolás kirúgással: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 - R6: Robbanékony fekvőtámasz: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Fekvőtámasz széles kartartással: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 - R6: Csípőemelés egy lábbal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Pillangózás: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
+- R6: Burpee: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
 - R6: Hegymászó (Mountain Climber): 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0).
-- R6: Terpesz-zár szökdelés (Jumping Jack): 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0).
 
 ## 2026-11-27, péntek – szabad nap (follikuláris fázis, 10. ciklusnap)
 
