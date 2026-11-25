@@ -1,0 +1,386 @@
+{
+  "bemenet": {
+    "kezdo": "2026-11-29",
+    "ciklus_kezdet": "2026-11-18",
+    "ciklus_hossz": 28,
+    "verzes_nap": 5,
+    "cel": "altalanos",
+    "eszkozok": [
+      "ugrokotel"
+    ],
+    "energia": {}
+  },
+  "kod_verzio": "00079e2",
+  "napok": [
+    {
+      "datum": "2026-11-29",
+      "tipus": "edzes",
+      "fazis": "ovulacio",
+      "indoklas": [
+        "R1: Edzésnap (A) a heti ütemezés szerint.",
+        "R2: Ovulációs fázis, engedett intenzitás: magas, közepes.",
+        "R3: A-nap izomcsoportjai: váll, mell, karok, hát.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 64,
+          "nev": "Magas fekvőtámasz ",
+          "izomcsoport": "vall",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Magas fekvőtámasz : 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 66,
+          "nev": "Fekvőtámasz",
+          "izomcsoport": "vall",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Fekvőtámasz: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 73,
+          "nev": "Robbanékony fekvőtámasz",
+          "izomcsoport": "mell",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Robbanékony fekvőtámasz: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 72,
+          "nev": "Fekvőtámasz széles kartartással",
+          "izomcsoport": "mell",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Fekvőtámasz széles kartartással: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 86,
+          "nev": "Gyémánt fekvőtámasz",
+          "izomcsoport": "karok",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Gyémánt fekvőtámasz: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 85,
+          "nev": "Gyémánt fekvőtámasz térdelve",
+          "izomcsoport": "karok",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Gyémánt fekvőtámasz térdelve: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 46,
+          "nev": "Csípőemelés egy lábbal",
+          "izomcsoport": "hat",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípőemelés egy lábbal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 38,
+          "nev": "Pillangózás",
+          "izomcsoport": "hat",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Pillangózás: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 12
+    },
+    {
+      "datum": "2026-11-30",
+      "tipus": "pihenes",
+      "fazis": "ovulacio",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Pihenőnap a heti ütemezés szerint.",
+        "R9: Tegnap edzettél (váll, mell, karok, hát), ma pihenj, és sétálj egy nagyot."
+      ],
+      "ciklus_nap": 13
+    },
+    {
+      "datum": "2026-12-01",
+      "tipus": "edzes",
+      "fazis": "ovulacio",
+      "indoklas": [
+        "R1: Edzésnap (B) a heti ütemezés szerint.",
+        "R2: Ovulációs fázis, engedett intenzitás: magas, közepes.",
+        "R3: B-nap izomcsoportjai: farizom, combfeszítő, combhajlító, vádli.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 6,
+          "nev": "Guggolásból felugrás",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Guggolásból felugrás: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 10,
+          "nev": "Kitörésben szökdelés",
+          "izomcsoport": "farizom",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Kitörésben szökdelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 78,
+          "nev": "Ugró guggolás szűk terpeszben",
+          "izomcsoport": "combfeszito",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Ugró guggolás szűk terpeszben: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 77,
+          "nev": "Bolgár guggolás saját testsúllyal",
+          "izomcsoport": "combfeszito",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Bolgár guggolás saját testsúllyal: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 81,
+          "nev": "Egylábas csípőemelés saroktámasszal",
+          "izomcsoport": "combhajlito",
+          "intenzitas": "magas",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Egylábas csípőemelés saroktámasszal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 80,
+          "nev": "Csípőemelés távoli saroktámasszal",
+          "izomcsoport": "combhajlito",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípőemelés távoli saroktámasszal: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 58,
+          "nev": "Egy lábas szökdelés jobb-bal",
+          "izomcsoport": "vadli",
+          "intenzitas": "magas",
+          "eszkoz": "ugrokotel",
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Egy lábas szökdelés jobb-bal: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 59,
+          "nev": "Dupla átugrás hátra",
+          "izomcsoport": "vadli",
+          "intenzitas": "magas",
+          "eszkoz": "ugrokotel",
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Dupla átugrás hátra: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 14
+    },
+    {
+      "datum": "2026-12-02",
+      "tipus": "pihenes",
+      "fazis": "lutealis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Pihenőnap a heti ütemezés szerint.",
+        "R9: Tegnap edzettél (farizom, combfeszítő, combhajlító, vádli), ma pihenj, és sétálj egy nagyot."
+      ],
+      "ciklus_nap": 15
+    },
+    {
+      "datum": "2026-12-03",
+      "tipus": "edzes",
+      "fazis": "lutealis",
+      "indoklas": [
+        "R1: Edzésnap (C) a heti ütemezés szerint.",
+        "R2: Luteális fázis, engedett intenzitás: közepes, alacsony.",
+        "R3: C-nap izomcsoportjai: has, farizom, mell, hát, egész test.",
+        "R7: Cél: általános: 3 sorozat × 12 ismétlés, 60 mp pihenő."
+      ],
+      "gyakorlatok": [
+        {
+          "id": 11,
+          "nev": "Kar - láb emelés",
+          "izomcsoport": "has",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Kar - láb emelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 12,
+          "nev": "Oldal plankben csípő emelés",
+          "izomcsoport": "has",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Oldal plankben csípő emelés: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 75,
+          "nev": "Csípőemelés pillangó lábtartással",
+          "izomcsoport": "farizom",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípőemelés pillangó lábtartással: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 74,
+          "nev": "Lábemelés hátra térdelőtámaszban",
+          "izomcsoport": "farizom",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Lábemelés hátra térdelőtámaszban: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 52,
+          "nev": "Széles fekvőtámasz",
+          "izomcsoport": "mell",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Széles fekvőtámasz: 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 72,
+          "nev": "Fekvőtámasz széles kartartással",
+          "izomcsoport": "mell",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Fekvőtámasz széles kartartással: 1 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés -1)."
+        },
+        {
+          "id": 39,
+          "nev": "Törzsemelésben hajlás oldalra",
+          "izomcsoport": "hat",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Törzsemelésben hajlás oldalra: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 48,
+          "nev": "Csípő emelés, lábujjhegyen",
+          "izomcsoport": "hat",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Csípő emelés, lábujjhegyen: 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 88,
+          "nev": "Terpesz-zár szökdelés (Jumping Jack)",
+          "izomcsoport": "egesz_test",
+          "intenzitas": "kozepes",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Terpesz-zár szökdelés (Jumping Jack): 2 pont (intenzitás-illeszkedés +2, kedveltség +0, ismétlés +0)."
+        },
+        {
+          "id": 87,
+          "nev": "Kúszás térdelőtámaszban (medvejárás)",
+          "izomcsoport": "egesz_test",
+          "intenzitas": "alacsony",
+          "eszkoz": null,
+          "sorozat": 3,
+          "ismetles": 12,
+          "pihenoido_mp": 60,
+          "indoklas": "R6: Kúszás térdelőtámaszban (medvejárás): 1 pont (intenzitás-illeszkedés +1, kedveltség +0, ismétlés +0)."
+        }
+      ],
+      "ciklus_nap": 16
+    },
+    {
+      "datum": "2026-12-04",
+      "tipus": "szabad",
+      "fazis": "lutealis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Szabad nap: nincs előírt mozgás."
+      ],
+      "ciklus_nap": 17
+    },
+    {
+      "datum": "2026-12-05",
+      "tipus": "szabad",
+      "fazis": "lutealis",
+      "gyakorlatok": [],
+      "indoklas": [
+        "R1: Szabad nap: nincs előírt mozgás."
+      ],
+      "ciklus_nap": 18
+    }
+  ]
+}
