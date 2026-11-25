@@ -17,7 +17,7 @@ from app.models import Gyakorlat
 from app.models.konstansok import ESZKOZOK, INTENZITASOK, TARGETEK
 
 # eleg ezt modositani, ha ujabb adatok jonnek
-path_for_csv = pathlib.Path(__file__).parent / "gyak_upd.csv"
+path_for_csv = pathlib.Path(__file__).parent / "gyakorlatok_bovitett_v2.csv"
 
 MEZOK = ("nev", "leiras", "eszkoz", "intenzitas", "target")
 NEV_MAX_HOSSZ = 100  # a gyakorlat.nev VARCHAR(100)
