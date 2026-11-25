@@ -22,7 +22,7 @@ from app.ajanlas.szabalyok import FAZIS_NEV, INTENZITAS_NEV, TARGET_NEV
 from app.models import Ciklus, Gyakorlat
 from app.models.konstansok import CELOK
 
-SEED = Path(__file__).parents[1] / "seed" / "gyak_upd.csv"
+SEED = Path(__file__).parents[1] / "seed" / "gyakorlatok_bovitett_v2.csv"
 HETNAPOK = ["hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap"]
 NAPTIPUS_NEV = {"edzes": "edzésnap", "pihenes": "pihenőnap", "szabad": "szabad nap"}
 
