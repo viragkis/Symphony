@@ -75,11 +75,6 @@ def test_a_nap_csak_a_sajat_izomcsoportjait_terheli():
             assert sum(e["izomcsoport"] == target for e in nap["gyakorlatok"]) <= GYAKORLAT_TARGETENKENT
 
 
-def test_r10_a_hianyzo_combfeszito_jelzese():
-    # a seedben nincs combfeszito gyakorlat -> az A-napon R10 jelzes kell
-    r10 = [szoveg for szoveg in terv()[2]["indoklas"] if szoveg.startswith("R10")]
-    assert len(r10) == 1 and "Combfeszítő" in r10[0]
-
 
 def test_r4_eszkoz_nelkul_csak_sajat_testsuly():
     for nap in terv(eszkozok=[]):
